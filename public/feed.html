@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniBite — Feed</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="feed.html">UniBite</a>
+    <nav>
+      <a href="feed.html">Feed</a>
+      <a href="cook.html">Μάγειρας</a>
+      <a href="my-requests.html">Αιτήματά μου</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <p class="credits">Πόντοι: <span data-credits>—</span></p>
+  </header>
+  <main class="feed-layout">
+    <section>
+      <h1>Αγγελίες</h1>
+      <div id="listing-cards" class="card-list"></div>
+    </section>
+    <section>
+      <h2>Χάρτης</h2>
+      <div id="map" class="map-placeholder">Leaflet map — coming next</div>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

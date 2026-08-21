@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniBite — Σύνδεση</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">UniBite</a>
+    <p class="credits" hidden>Πόντοι: <span data-credits>0</span></p>
+  </header>
+  <main class="layout-narrow">
+    <h1>Σύνδεση / Εγγραφή</h1>
+    <form id="login-form" class="card">
+      <h2>Σύνδεση</h2>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Κωδικός <input type="password" name="password" required></label>
+      <button type="submit">Σύνδεση</button>
+    </form>
+    <form id="register-form" class="card">
+      <h2>Εγγραφή φοιτητή</h2>
+      <label>Όνομα <input type="text" name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Κωδικός <input type="password" name="password" required minlength="6"></label>
+      <button type="submit">Εγγραφή</button>
+      <p class="hint">Νέος φοιτητής ξεκινά με 5 πόντους.</p>
+    </form>
+    <p class="error" data-error hidden></p>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

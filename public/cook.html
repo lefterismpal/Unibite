@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniBite — Μάγειρας</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="feed.html">UniBite</a>
+    <nav>
+      <a href="feed.html">Feed</a>
+      <a href="cook.html">Μάγειρας</a>
+      <a href="my-requests.html">Αιτήματά μου</a>
+    </nav>
+    <p class="credits">Πόντοι: <span data-credits>—</span></p>
+  </header>
+  <main class="layout-wide">
+    <h1>Οι αγγελίες μου</h1>
+    <form id="listing-form" class="card">
+      <h2>Νέα αγγελία</h2>
+      <label>Τίτλος <input type="text" name="title" required></label>
+      <label>Σημειώσεις <textarea name="notes" rows="3"></textarea></label>
+      <fieldset>
+        <legend>Αλλεργιογόνα (14 EU)</legend>
+        <p class="hint">Checkboxes θα μπουν στην επόμενη φάση.</p>
+      </fieldset>
+      <label>Κείμενο παραλαβής <input type="text" name="pickup_text" required></label>
+      <label>Ώρα παραλαβής <input type="datetime-local" name="pickup_time" required></label>
+      <label>Μερίδες <input type="number" name="portions_total" min="1" required></label>
+      <button type="submit">Αποθήκευση</button>
+    </form>
+    <section>
+      <h2>Αιτήματα</h2>
+      <div id="cook-requests"></div>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

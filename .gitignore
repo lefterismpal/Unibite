@@ -1,0 +1,13 @@
+# XAMPP / local
+*.log
+.DS_Store
+Thumbs.db
+
+# Uploaded listing photos (keep folder)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Local secrets / overrides
+api/config.local.php
+.env
+.env.local
