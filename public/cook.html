@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Μάγειρας</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="cook">
   <header class="site-header">
     <a class="logo" href="feed.html">UniBite</a>
     <nav>
@@ -19,25 +20,45 @@
   </header>
   <main class="layout-wide">
     <h1>Οι αγγελίες μου</h1>
+    <p class="error" data-error hidden></p>
+    <p class="ok" data-ok hidden></p>
     <form id="listing-form" class="card">
       <h2>Νέα αγγελία</h2>
-      <label>Τίτλος <input type="text" name="title" required></label>
+      <label>Τίτλος <input type="text" name="title" required maxlength="160"></label>
       <label>Σημειώσεις <textarea name="notes" rows="3"></textarea></label>
       <fieldset>
         <legend>Αλλεργιογόνα (14 EU)</legend>
-        <p class="hint">Checkboxes θα μπουν στην επόμενη φάση.</p>
+        <div id="allergen-box" class="check-grid"></div>
       </fieldset>
-      <label>Κείμενο παραλαβής <input type="text" name="pickup_text" required></label>
+      <label>Φωτογραφία (προαιρετικά)
+        <input type="file" name="photo" accept="image/*">
+      </label>
+      <img id="photo-preview" class="listing-photo" alt="Προεπισκόπηση" hidden>
+      <label>Κείμενο παραλαβής <input type="text" name="pickup_text" required placeholder="π.χ. Κτίριο Ηλεκτρολόγων, ισόγειο"></label>
       <label>Ώρα παραλαβής <input type="datetime-local" name="pickup_time" required></label>
       <label>Μερίδες <input type="number" name="portions_total" min="1" required></label>
-      <button type="submit">Αποθήκευση</button>
+      <p class="hint">Κλικ στον χάρτη (ή σύρε τον πινέζα) για το σημείο παραλαβής.</p>
+      <div id="picker-map" class="map-canvas map-picker"></div>
+      <input type="hidden" name="lat" value="37.9780000">
+      <input type="hidden" name="lng" value="23.7830000">
+      <div class="btn-row">
+        <button type="submit">Αποθήκευση</button>
+        <button type="button" id="cancel-edit" class="btn-secondary">Καθαρισμός φόρμας</button>
+      </div>
     </form>
+    <section>
+      <h2>Λίστα αγγελιών</h2>
+      <div id="my-listings" class="card-list"></div>
+    </section>
     <section>
       <h2>Αιτήματα</h2>
       <div id="cook-requests"></div>
     </section>
   </main>
-  <script src="js/api.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/allergens.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/pages.js?v=4"></script>
 </body>
 </html>

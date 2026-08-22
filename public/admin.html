@@ -6,7 +6,7 @@
   <title>UniBite — Admin</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="admin">
   <header class="site-header">
     <a class="logo" href="feed.html">UniBite</a>
     <nav>
@@ -18,9 +18,10 @@
   </header>
   <main class="layout-wide">
     <h1>Στατιστικά</h1>
+    <p class="error" data-error hidden></p>
     <section class="card">
       <h2>Μερίδες που παραλήφθηκαν (τελευταίος μήνας)</h2>
-      <p data-stat-picked>—</p>
+      <p class="stat-number" data-stat-picked>—</p>
     </section>
     <section class="card">
       <h2>Top Donor</h2>
@@ -31,7 +32,9 @@
       <div id="top-meals"></div>
     </section>
   </main>
-  <script src="js/api.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/allergens.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/pages.js?v=4"></script>
 </body>
 </html>

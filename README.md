@@ -1,7 +1,7 @@
 # UniBite
 
 PHP + MySQL εφαρμογή προσφοράς/ζήτησης μερίδων φαγητού μεταξύ φοιτητών
-(vanilla HTML/CSS/JS + PHP JSON API).
+(vanilla HTML/CSS/JS + PHP JSON API + Leaflet).
 
 ## Εκτέλεση στο XAMPP
 
@@ -11,11 +11,13 @@ PHP + MySQL εφαρμογή προσφοράς/ζήτησης μερίδων φ
    - `sql/schema.sql` — βάση `unibite` και πίνακες
    - `sql/seed.sql` — demo χρήστες και αγγελίες
 
-   Από γραμμή εντολών:
+   Ή το έτοιμο dump: `sql/unibite-dump.sql`
+
+   Από γραμμή εντολών (cmd, όχι PowerShell pipe — αλλιώς τα ελληνικά γίνονται ???):
 
    ```
-   C:\xampp\mysql\bin\mysql.exe -u root < sql\schema.sql
-   C:\xampp\mysql\bin\mysql.exe -u root unibite < sql\seed.sql
+   C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < sql\schema.sql
+   C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 unibite < sql\seed.sql
    ```
 
 4. Άνοιγμα: http://localhost/unibite/public/
@@ -32,9 +34,26 @@ PHP + MySQL εφαρμογή προσφοράς/ζήτησης μερίδων φ
 | cook@unibite.local | Φοιτητής (μάγειρας στα seed) |
 | student@unibite.local | Φοιτητής (καταναλωτής) |
 
+## Τι κάνει η εφαρμογή
+
+- Εγγραφή / σύνδεση / αποσύνδεση (κωδικοί hashed)
+- CRUD αγγελιών, 14 αλλεργιογόνα EU, προαιρετική φωτο, σημείο στον χάρτη, αυτόματο 48ωρο
+- Feed καρτών + Leaflet, ταξινόμηση απόστασης, sold-out UI
+- Αιτήματα: δέσμευση πόντου, approve/reject, παραλαβή, no-show
+- Ratings 1–5 και ποινή αν δεν βαθμολογήσεις σε 48 ώρες
+- Admin: μερίδες μήνα, Top Donor, top γεύματα
+
 ## Δομή
 
-- `public/` — HTML, CSS, JS (χωρίς reload· Fetch αργότερα)
-- `api/` — PHP endpoints που επιστρέφουν JSON
-- `sql/schema.sql` + `sql/seed.sql`
+- `public/` — HTML, CSS, JS (χωρίς reload· Fetch + DOM)
+- `api/` — PHP endpoints JSON
+- `sql/schema.sql` + `sql/seed.sql` + `sql/unibite-dump.sql`
 - `docs/er-diagram.md` — ER για mermaid.live / dbdiagram.io
+- `docs/anafora.txt` — οδηγός αναφοράς / screenshots
+- `tests/` — σενάρια CLI (Apache + MySQL ανοιχτά)
+
+```
+C:\xampp\php\php.exe tests\auth-scenarios.php
+C:\xampp\php\php.exe tests\listings-scenarios.php
+C:\xampp\php\php.exe tests\flow-scenarios.php
+```

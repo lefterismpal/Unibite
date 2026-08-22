@@ -10,9 +10,11 @@ UniBite — οδηγίες εκτέλεσης στο XAMPP
    - sql/schema.sql  (δημιουργεί τη βάση unibite και τους πίνακες)
    - sql/seed.sql    (demo χρήστες και αγγελίες)
 
-   Εναλλακτικά από γραμμή εντολών:
-   C:\xampp\mysql\bin\mysql.exe -u root < sql\schema.sql
-   C:\xampp\mysql\bin\mysql.exe -u root unibite < sql\seed.sql
+   Εναλλακτικά έτοιμο dump: sql/unibite-dump.sql
+
+   Από γραμμή εντολών (Command Prompt, με utf8mb4):
+   C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < sql\schema.sql
+   C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 unibite < sql\seed.sql
 
 4. Άνοιγμα εφαρμογής:
    http://localhost/unibite/public/

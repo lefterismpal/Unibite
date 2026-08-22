@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Feed</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="feed">
   <header class="site-header">
     <a class="logo" href="feed.html">UniBite</a>
     <nav>
@@ -21,14 +22,39 @@
   <main class="feed-layout">
     <section>
       <h1>Αγγελίες</h1>
+      <p class="error" data-error hidden></p>
+      <p class="ok" data-ok hidden></p>
+      <div class="filters card">
+        <button type="button" id="use-my-location" class="btn-secondary">Η τοποθεσία μου</button>
+        <label>Ακτίνα (χλμ)
+          <select id="radius-km">
+            <option value="">Όλες</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+        <label>Πλήθος
+          <select id="result-limit">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+        <p class="hint">Κλικ στον χάρτη = ταξινόμηση κατά απόσταση. Η ακτίνα ισχύει μετά το κλικ ή την τοποθεσία σου.</p>
+      </div>
       <div id="listing-cards" class="card-list"></div>
     </section>
     <section>
       <h2>Χάρτης</h2>
-      <div id="map" class="map-placeholder">Leaflet map — coming next</div>
+      <div id="map" class="map-canvas"></div>
     </section>
   </main>
-  <script src="js/api.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/allergens.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/pages.js?v=4"></script>
 </body>
 </html>

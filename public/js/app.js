@@ -4,8 +4,17 @@ document.querySelectorAll("form").forEach((form) => {
   });
 });
 
-function showError(message) {
-  const el = document.querySelector("[data-error]");
+function showError(message, root = document) {
+  const el = root.querySelector("[data-error]");
+  if (!el) {
+    return;
+  }
+  el.hidden = !message;
+  el.textContent = message || "";
+}
+
+function showOk(message, root = document) {
+  const el = root.querySelector("[data-ok]");
   if (!el) {
     return;
   }
@@ -45,6 +54,12 @@ function wireLogout() {
   });
 }
 
+async function refreshUser() {
+  const user = await API.me();
+  applyUser(user);
+  return user;
+}
+
 async function requireSession() {
   try {
     const user = await API.me();
@@ -63,6 +78,44 @@ async function requireSession() {
     }
     throw err;
   }
+}
+
+function emptyState(text) {
+  const p = document.createElement("p");
+  p.className = "hint";
+  p.textContent = text;
+  return p;
+}
+
+function formatWhen(value) {
+  if (!value) {
+    return "";
+  }
+  const d = new Date(String(value).replace(" ", "T"));
+  if (Number.isNaN(d.getTime())) {
+    return value;
+  }
+  return d.toLocaleString("el-GR", {
+    day: "2-digit",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function statusLabel(status) {
+  return (
+    {
+      active: "Ενεργή",
+      inactive: "Εξαντλημένη",
+      deleted: "Ληγμένη / διεγραμμένη",
+      pending: "Σε αναμονή",
+      approved: "Αποδεκτό",
+      rejected: "Απορρίφθηκε",
+      picked_up: "Παραλήφθηκε",
+      no_show: "Δεν παραλήφθηκε",
+    }[status] || status
+  );
 }
 
 if (window.location.protocol === "file:") {
@@ -124,6 +177,20 @@ if (registerForm) {
 }
 
 if (!loginForm && !registerForm) {
-  requireSession();
-  wireLogout();
+  requireSession().then((user) => {
+    wireLogout();
+    const page = document.body.dataset.page;
+    if (page === "feed" && typeof initFeed === "function") {
+      initFeed(user);
+    }
+    if (page === "cook" && typeof initCook === "function") {
+      initCook(user);
+    }
+    if (page === "requests" && typeof initMyRequests === "function") {
+      initMyRequests(user);
+    }
+    if (page === "admin" && typeof initAdmin === "function") {
+      initAdmin(user);
+    }
+  });
 }
