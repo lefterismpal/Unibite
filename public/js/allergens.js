@@ -1,20 +1,39 @@
 const ALLERGENS = [
-  { code: "gluten", label: "Δημητριακά με γλουτένη" },
-  { code: "crustaceans", label: "Οστρακοειδή" },
-  { code: "eggs", label: "Αυγά" },
-  { code: "fish", label: "Ψάρια" },
-  { code: "peanuts", label: "Αράπικα φιστίκια" },
-  { code: "soy", label: "Σόγια" },
-  { code: "milk", label: "Γάλα" },
-  { code: "nuts", label: "Ξηροί καρποί" },
-  { code: "celery", label: "Σέλινο" },
-  { code: "mustard", label: "Μουστάρδα" },
-  { code: "sesame", label: "Σουσάμι" },
-  { code: "sulphites", label: "Θειώδη" },
-  { code: "lupin", label: "Λούπινο" },
-  { code: "molluscs", label: "Μαλάκια" },
+  { code: "gluten", label: "Δημητριακά με γλουτένη", icon: "🌾" },
+  { code: "crustaceans", label: "Οστρακοειδή", icon: "🦐" },
+  { code: "eggs", label: "Αυγά", icon: "🥚" },
+  { code: "fish", label: "Ψάρια", icon: "🐟" },
+  { code: "peanuts", label: "Αράπικα φιστίκια", icon: "🥜" },
+  { code: "soy", label: "Σόγια", icon: "🫘" },
+  { code: "milk", label: "Γάλα", icon: "🥛" },
+  { code: "nuts", label: "Ξηροί καρποί", icon: "🌰" },
+  { code: "celery", label: "Σέλινο", icon: "🥬" },
+  { code: "mustard", label: "Μουστάρδα", icon: "🌼" },
+  { code: "sesame", label: "Σουσάμι", icon: "⚪" },
+  { code: "sulphites", label: "Θειώδη", icon: "🍷" },
+  { code: "lupin", label: "Λούπινο", icon: "🌸" },
+  { code: "molluscs", label: "Μαλάκια", icon: "🐚" },
 ];
 
+function allergenByCode(code) {
+  return ALLERGENS.find((a) => a.code === code) || { code, label: code, icon: "⚠️" };
+}
+
 function allergenLabel(code) {
-  return (ALLERGENS.find((a) => a.code === code) || { label: code }).label;
+  return allergenByCode(code).label;
+}
+
+function allergenIcon(code) {
+  return allergenByCode(code).icon;
+}
+
+function allergenChip(code) {
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  const icon = document.createElement("span");
+  icon.className = "allergen-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = allergenIcon(code);
+  tag.append(icon, document.createTextNode(allergenLabel(code)));
+  return tag;
 }

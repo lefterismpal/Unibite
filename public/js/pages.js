@@ -311,10 +311,7 @@ async function initFeed(user) {
         const tags = document.createElement("p");
         tags.className = "tags";
         item.allergens.forEach((code) => {
-          const tag = document.createElement("span");
-          tag.className = "tag";
-          tag.textContent = allergenLabel(code);
-          tags.appendChild(tag);
+          tags.appendChild(allergenChip(code));
         });
         article.appendChild(tags);
       }
@@ -466,7 +463,12 @@ async function initCook(user) {
     cb.name = "allergens[]";
     cb.value = a.code;
     lab.appendChild(cb);
-    lab.appendChild(document.createTextNode(" " + a.label));
+    const icon = document.createElement("span");
+    icon.className = "allergen-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = a.icon;
+    lab.appendChild(icon);
+    lab.appendChild(document.createTextNode(a.label));
     box.appendChild(lab);
   });
 
@@ -537,6 +539,14 @@ async function initCook(user) {
       p.className = "hint";
       p.textContent = `${statusLabel(item.status)} · ${item.portions_available}/${item.portions_total} · ${item.pickup_text}`;
       card.appendChild(p);
+      if (item.allergens && item.allergens.length) {
+        const tags = document.createElement("p");
+        tags.className = "tags";
+        item.allergens.forEach((code) => {
+          tags.appendChild(allergenChip(code));
+        });
+        card.appendChild(tags);
+      }
       if (item.status !== "deleted") {
         const edit = document.createElement("button");
         edit.type = "button";
