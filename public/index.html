@@ -4,36 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Σύνδεση</title>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
-<body>
+<body class="auth-page">
   <header class="site-header">
     <a class="logo" href="index.html">UniBite</a>
+    <p class="header-tagline">Φοιτητικό food sharing · Πάτρα &amp; Ρίο</p>
     <p class="credits" hidden>Πόντοι: <span data-credits>0</span></p>
   </header>
-  <main class="layout-narrow">
-    <h1>Σύνδεση / Εγγραφή</h1>
-    <p class="error" data-error hidden></p>
-    <form id="login-form" class="card">
-      <h2>Σύνδεση</h2>
-      <label>Email <input type="email" name="email" autocomplete="username" required></label>
-      <label>Κωδικός <input type="password" name="password" autocomplete="current-password" required></label>
-      <button type="submit">Σύνδεση</button>
-      <p class="hint">Κωδικός για όλους τους demo: <strong>password</strong></p>
-    </form>
-    <section class="card demo-accounts">
-      <h2>Demo λογαριασμοί</h2>
-      <p class="hint">Πάτα ένα για να συμπληρωθεί η φόρμα σύνδεσης.</p>
-      <div class="demo-grid" id="demo-accounts"></div>
+  <main class="auth-shell">
+    <section class="auth-hero" aria-label="Καλωσόρισμα">
+      <p class="hero-kicker">Πανεπιστήμιο Πατρών</p>
+      <h1>Μαγείρεψε μια κατσαρόλα.<br>Μοίρασε τις μερίδες.</h1>
+      <p class="hero-copy">
+        Από τις εστίες του Ρίου μέχρι την Πλατεία Γεωργίου — σπιτικό φαγητό
+        ανάμεσα σε συμφοιτητές, με πόντους αντί για ευρώ.
+      </p>
+      <div class="food-mosaic" aria-hidden="true">
+        <article class="food-tile">
+          <span>🍝</span>
+          <strong>Παστίτσιο</strong>
+          <em>φούρνος εστίας</em>
+        </article>
+        <article class="food-tile">
+          <span>🥗</span>
+          <strong>Γεμιστά</strong>
+          <em>Νότιο Πάρκο</em>
+        </article>
+        <article class="food-tile">
+          <span>🍲</span>
+          <strong>Φακές</strong>
+          <em>λέσχη Ρίου</em>
+        </article>
+        <article class="food-tile">
+          <span>🥧</span>
+          <strong>Χορτόπιτα</strong>
+          <em>CEID αυλή</em>
+        </article>
+      </div>
+      <p class="hero-foot">5 πόντοι δώρο στην εγγραφή · 1 πόντος ανά μερίδα</p>
     </section>
-    <form id="register-form" class="card">
-      <h2>Εγγραφή φοιτητή</h2>
-      <label>Όνομα <input type="text" name="name" required></label>
-      <label>Email <input type="email" name="email" required></label>
-      <label>Κωδικός <input type="password" name="password" required minlength="6"></label>
-      <button type="submit">Εγγραφή</button>
-      <p class="hint">Νέος φοιτητής ξεκινά με 5 πόντους.</p>
-    </form>
+    <section class="auth-panel">
+      <p class="error" data-error hidden></p>
+      <div class="auth-forms">
+        <form id="login-form" class="card">
+          <h2>Σύνδεση</h2>
+          <label>Email <input type="email" name="email" autocomplete="username" required></label>
+          <label>Κωδικός <input type="password" name="password" autocomplete="current-password" required></label>
+          <button type="submit">Σύνδεση</button>
+          <p class="hint">Κωδικός demo: <strong>password</strong></p>
+        </form>
+        <form id="register-form" class="card">
+          <h2>Εγγραφή φοιτητή</h2>
+          <label>Όνομα <input type="text" name="name" required></label>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Κωδικός <input type="password" name="password" required minlength="6"></label>
+          <button type="submit">Εγγραφή</button>
+          <p class="hint">Νέος φοιτητής ξεκινά με 5 πόντους.</p>
+        </form>
+      </div>
+      <section class="card demo-accounts">
+        <h2>Δοκίμασε ως demo</h2>
+        <p class="hint">Πάτα ένα όνομα — συμπληρώνεται η φόρμα σύνδεσης.</p>
+        <div class="demo-grid" id="demo-accounts"></div>
+      </section>
+    </section>
   </main>
   <script src="js/api.js?v=4"></script>
   <script src="js/app.js?v=6"></script>
