@@ -96,7 +96,7 @@ function listings_feed(): array
         }
     }
 
-    return array_slice($items, 0, $limit);
+    return attach_my_requests(array_slice($items, 0, $limit));
 }
 
 function listings_with_allergens(array $rows): array
@@ -109,6 +109,34 @@ function listings_with_allergens(array $rows): array
         $out[] = listing_payload($row, $map[$id] ?? []);
     }
     return $out;
+}
+
+function attach_my_requests(array $items): array
+{
+    $user = current_user();
+    if ($user === null || $items === []) {
+        return $items;
+    }
+    $ids = array_values(array_unique(array_map(
+        static fn(array $it): int => (int) $it['id'],
+        $items
+    )));
+    $in = implode(',', array_fill(0, count($ids), '?'));
+    $stmt = db()->prepare(
+        "SELECT listing_id, status FROM requests
+         WHERE consumer_id = ? AND listing_id IN ($in)
+           AND status IN ('pending', 'approved')"
+    );
+    $stmt->execute(array_merge([(int) $user['id']], $ids));
+    $map = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $map[(int) $row['listing_id']] = (string) $row['status'];
+    }
+    foreach ($items as &$item) {
+        $item['my_request'] = $map[(int) $item['id']] ?? null;
+    }
+    unset($item);
+    return $items;
 }
 
 function listing_fields_from_input(array $input, bool $creating): array

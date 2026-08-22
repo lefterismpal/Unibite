@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Feed</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body data-page="feed">
   <header class="site-header">
@@ -32,24 +32,32 @@
       <p class="error" data-error hidden></p>
       <p class="ok" data-ok hidden></p>
       <div class="filters card">
-        <button type="button" id="use-my-location" class="btn-secondary">Η τοποθεσία μου</button>
-        <label>Ακτίνα (χλμ)
-          <select id="radius-km">
-            <option value="">Όλες</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="5" selected>5</option>
-            <option value="10">10</option>
-          </select>
-        </label>
-        <label>Πλήθος
-          <select id="result-limit">
-            <option value="10">10</option>
-            <option value="20" selected>20</option>
-            <option value="50">50</option>
-          </select>
-        </label>
-        <p class="hint">Κλικ στον χάρτη = ταξινόμηση κατά απόσταση. Η ακτίνα ισχύει μετά το κλικ ή την τοποθεσία σου.</p>
+        <h2 class="filters-title">Κοντά σου</h2>
+        <p class="hint filters-lead">Πάτα «Είμαι εδώ» ή κάνε κλικ στον χάρτη για σημείο αναφοράς. Μετά η λίστα ταξινομείται από την πιο κοντινή αγγελία.</p>
+        <div class="filter-actions">
+          <button type="button" id="use-my-location" class="btn-secondary">Είμαι εδώ</button>
+        </div>
+        <div class="filter-fields">
+          <label>Ακτίνα αναζήτησης
+            <select id="radius-km">
+              <option value="">Χωρίς όριο απόστασης</option>
+              <option value="1">1 χλμ — πολύ κοντά</option>
+              <option value="2">2 χλμ</option>
+              <option value="5" selected>5 χλμ</option>
+              <option value="10">10 χλμ</option>
+            </select>
+            <span class="filter-field-hint">Κρατά μόνο αγγελίες μέσα σε αυτόν τον κύκλο.</span>
+          </label>
+          <label>Πόσες αγγελίες
+            <select id="result-limit">
+              <option value="10">Μέχρι 10</option>
+              <option value="20" selected>Μέχρι 20</option>
+              <option value="50">Μέχρι 50</option>
+            </select>
+            <span class="filter-field-hint">Πόσες θα φανούν στη λίστα και στον χάρτη.</span>
+          </label>
+        </div>
+        <p class="filter-status is-idle" id="filter-status" role="status">Δεν έχει οριστεί σημείο ακόμη — η ακτίνα δεν εφαρμόζεται. Φαίνονται οι πιο πρόσφατες αγγελίες.</p>
       </div>
       <div id="listing-cards" class="card-list"></div>
     </section>
@@ -62,6 +70,6 @@
   <script src="js/allergens.js?v=3"></script>
   <script src="js/api.js?v=3"></script>
   <script src="js/app.js?v=5"></script>
-  <script src="js/pages.js?v=6"></script>
+  <script src="js/pages.js?v=9"></script>
 </body>
 </html>

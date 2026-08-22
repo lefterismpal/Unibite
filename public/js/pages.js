@@ -34,6 +34,7 @@ async function initFeed(user) {
   const origin = { lat: null, lng: null };
   let map;
   let originMarker;
+  let radiusCircle;
   let listingLayer;
 
   mapEl.classList.remove("map-placeholder");
@@ -45,6 +46,7 @@ async function initFeed(user) {
       origin.lat = e.latlng.lat;
       origin.lng = e.latlng.lng;
       setOriginMarker(e.latlng);
+      fitToSearch();
       loadListings();
     });
   }
@@ -63,7 +65,73 @@ async function initFeed(user) {
         fillOpacity: 1,
       })
         .addTo(map)
-        .bindPopup("Σημείο αναφοράς");
+        .bindPopup("Εδώ ψάχνεις");
+    }
+    syncRadiusCircle();
+  }
+
+  function syncRadiusCircle() {
+    if (!map || !origin.lat) {
+      if (radiusCircle) {
+        map.removeLayer(radiusCircle);
+        radiusCircle = null;
+      }
+      return;
+    }
+    const km = Number(document.getElementById("radius-km")?.value || 0);
+    if (!km) {
+      if (radiusCircle) {
+        map.removeLayer(radiusCircle);
+        radiusCircle = null;
+      }
+      return;
+    }
+    const meters = km * 1000;
+    if (radiusCircle) {
+      radiusCircle.setLatLng([origin.lat, origin.lng]);
+      radiusCircle.setRadius(meters);
+    } else {
+      radiusCircle = L.circle([origin.lat, origin.lng], {
+        radius: meters,
+        color: "#0f766e",
+        fillColor: "#0f766e",
+        fillOpacity: 0.08,
+        weight: 2,
+      }).addTo(map);
+    }
+  }
+
+  function fitToSearch() {
+    if (!map || !origin.lat) {
+      return;
+    }
+    if (radiusCircle) {
+      map.fitBounds(radiusCircle.getBounds(), { padding: [28, 28], maxZoom: 15 });
+    } else {
+      map.setView([origin.lat, origin.lng], 14);
+    }
+  }
+
+  function updateFilterStatus(count) {
+    const el = document.getElementById("filter-status");
+    if (!el) {
+      return;
+    }
+    const radius = document.getElementById("radius-km")?.value;
+    const limit = document.getElementById("result-limit")?.value || "20";
+    const shown =
+      typeof count === "number" ? ` Εμφανίζονται ${count}.` : "";
+    if (!origin.lat) {
+      el.classList.add("is-idle");
+      el.textContent =
+        `Δεν έχει οριστεί σημείο ακόμη — η ακτίνα δεν εφαρμόζεται. Φαίνονται μέχρι ${limit} πιο πρόσφατες αγγελίες.`;
+      return;
+    }
+    el.classList.remove("is-idle");
+    if (radius) {
+      el.textContent = `Από το σημείο σου: αγγελίες εντός ${radius} χλμ, μέχρι ${limit}.${shown}`;
+    } else {
+      el.textContent = `Από το σημείο σου: όλες οι αποστάσεις (πρώτα οι κοντινές), μέχρι ${limit}.${shown}`;
     }
   }
 
@@ -133,25 +201,43 @@ async function initFeed(user) {
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent =
-        item.status === "inactive" ? "Εξαντλημένη" : "Θέλω μερίδα";
-      btn.disabled =
-        item.status !== "active" ||
-        user.role !== "student" ||
-        item.cook_id === user.id;
-      btn.addEventListener("click", async () => {
-        showError("");
+      const mine = item.my_request;
+      if (mine === "pending") {
+        article.classList.add("is-requested");
+        btn.className = "btn-requested";
+        btn.textContent = "Ο μάγειρας το βλέπει τώρα";
         btn.disabled = true;
-        try {
-          await API.createRequest(item.id);
-          await refreshUser();
-          showOk("Το αίτημα στάλθηκε στον μάγειρα.");
-          await loadListings();
-        } catch (e) {
-          showError(e.message);
-          btn.disabled = false;
-        }
-      });
+      } else if (mine === "approved") {
+        article.classList.add("is-accepted");
+        btn.className = "btn-accepted";
+        btn.textContent = "Έγινε αποδοχή — δες Αιτήματά μου";
+        btn.disabled = true;
+      } else {
+        btn.textContent =
+          item.status === "inactive" ? "Εξαντλημένη" : "Θέλω μερίδα";
+        btn.disabled =
+          item.status !== "active" ||
+          user.role !== "student" ||
+          item.cook_id === user.id;
+        btn.addEventListener("click", async () => {
+          showError("");
+          btn.disabled = true;
+          try {
+            await API.createRequest(item.id);
+            await refreshUser();
+            article.classList.add("is-requested");
+            btn.className = "btn-requested";
+            btn.textContent = "Ο μάγειρας το βλέπει τώρα";
+            showOk(
+              "Το σύστημα ενημερώθηκε. Ο μάγειρας βλέπει τώρα το αίτημά σου και μπορεί να το αποδεχτεί ή να το απορρίψει."
+            );
+            await loadListings();
+          } catch (e) {
+            showError(e.message);
+            btn.disabled = false;
+          }
+        });
+      }
       article.appendChild(btn);
       cards.appendChild(article);
     });
@@ -193,6 +279,8 @@ async function initFeed(user) {
       });
       renderCards(items);
       renderMarkers(items);
+      syncRadiusCircle();
+      updateFilterStatus(items.length);
       if (map) {
         setTimeout(() => map.invalidateSize(), 50);
       }
@@ -211,8 +299,8 @@ async function initFeed(user) {
         origin.lat = pos.coords.latitude;
         origin.lng = pos.coords.longitude;
         if (map) {
-          map.setView([origin.lat, origin.lng], 14);
           setOriginMarker(L.latLng(origin.lat, origin.lng));
+          fitToSearch();
         }
         loadListings();
       },
@@ -220,7 +308,11 @@ async function initFeed(user) {
     );
   });
 
-  document.getElementById("radius-km")?.addEventListener("change", loadListings);
+  document.getElementById("radius-km")?.addEventListener("change", () => {
+    syncRadiusCircle();
+    fitToSearch();
+    loadListings();
+  });
   document.getElementById("result-limit")?.addEventListener("change", loadListings);
 
   await loadListings();

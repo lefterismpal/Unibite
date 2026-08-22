@@ -171,6 +171,19 @@ button {
 
 .error {
   color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+}
+
+.ok {
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
 button:disabled {
@@ -184,11 +197,6 @@ button:disabled {
   border: 1px solid var(--accent);
   min-height: 2.25rem;
   padding: 0.35rem 0.75rem;
-}
-
-.ok {
-  color: #047857;
-  font-size: 0.9rem;
 }
 
 .stat-number {
@@ -244,14 +252,112 @@ button:disabled {
 }
 
 .filters {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.75rem;
-  align-items: end;
 }
 
-.filters label {
-  min-width: 8rem;
+.filters-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.filters-lead {
+  margin: 0;
+}
+
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-fields {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.filter-fields label {
+  min-width: 0;
+}
+
+.filter-field-hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.filter-status {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #115e59;
+  font-size: 0.9rem;
+}
+
+.filter-status.is-idle {
+  background: #f5f5f4;
+  color: var(--muted);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.demo-chip {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  border: 0;
+}
+
+.demo-chip.is-picked {
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 35%);
+}
+
+.demo-chip-admin { background: #6d28d9; }
+.demo-chip-cook { background: #0f766e; }
+.demo-chip-a { background: #2563eb; }
+.demo-chip-b { background: #db2777; }
+.demo-chip-c { background: #c2410c; }
+.demo-chip-d { background: #0891b2; }
+.demo-chip-e { background: #65a30d; }
+.demo-chip-f { background: #d97706; }
+.demo-chip-g { background: #4f46e5; }
+.demo-chip-h { background: #be185d; }
+.demo-chip-i { background: #0e7490; }
+
+.listing-card.is-requested {
+  border: 2px solid #d97706;
+  background: #fffbeb;
+}
+
+.listing-card.is-accepted {
+  border: 2px solid #0f766e;
+  background: #ecfdf5;
+}
+
+.btn-requested {
+  background: #d97706;
+}
+
+.btn-accepted {
+  background: #0f766e;
+}
+
+button.btn-requested:disabled,
+button.btn-accepted:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+@media (min-width: 640px) {
+  .filter-fields {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .map-canvas {

@@ -155,26 +155,30 @@ if (loginForm || registerForm) {
 
 if (loginForm) {
   const demos = [
-    ["Admin", "admin@unibite.local"],
-    ["Νίκος (μάγειρας)", "cook@unibite.local"],
-    ["Μαρία", "student@unibite.local"],
-    ["Γιώργος", "giorgos@unibite.local"],
-    ["Ελένη", "eleni@unibite.local"],
-    ["Κώστας", "kostas@unibite.local"],
-    ["Αλεξάνδρα", "alexandra@unibite.local"],
-    ["Πέτρος", "petros@unibite.local"],
-    ["Σοφία", "sofia@unibite.local"],
-    ["Δημήτρης", "dimitris@unibite.local"],
-    ["Άννα", "anna@unibite.local"],
+    ["Admin", "admin@unibite.local", "admin"],
+    ["Νίκος (μάγειρας)", "cook@unibite.local", "cook"],
+    ["Μαρία", "student@unibite.local", "a"],
+    ["Γιώργος", "giorgos@unibite.local", "b"],
+    ["Ελένη", "eleni@unibite.local", "c"],
+    ["Κώστας", "kostas@unibite.local", "d"],
+    ["Αλεξάνδρα", "alexandra@unibite.local", "e"],
+    ["Πέτρος", "petros@unibite.local", "f"],
+    ["Σοφία", "sofia@unibite.local", "g"],
+    ["Δημήτρης", "dimitris@unibite.local", "h"],
+    ["Άννα", "anna@unibite.local", "i"],
   ];
   const demoBox = document.getElementById("demo-accounts");
   if (demoBox) {
-    demos.forEach(([label, email]) => {
+    demos.forEach(([label, email, tone]) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn-secondary demo-chip";
+      btn.className = `demo-chip demo-chip-${tone}`;
       btn.textContent = label;
       btn.addEventListener("click", () => {
+        demoBox.querySelectorAll(".demo-chip").forEach((el) => {
+          el.classList.remove("is-picked");
+        });
+        btn.classList.add("is-picked");
         loginForm.querySelector('[name="email"]').value = email;
         loginForm.querySelector('[name="password"]').value = "password";
         loginForm.querySelector('[name="email"]').focus();
