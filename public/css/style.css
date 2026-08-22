@@ -825,15 +825,51 @@ body.auth-page .site-header {
 
 .hero-copy {
   margin: 0;
-  max-width: 34rem;
+  max-width: 36rem;
   color: rgb(255 255 255 / 88%);
+}
+
+.hero-copy strong {
+  color: #fde68a;
+}
+
+.win-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.win-duo article {
+  background: rgb(255 255 255 / 16%);
+  border: 1px solid rgb(253 230 138 / 35%);
+  border-radius: 14px;
+  padding: 0.8rem 0.85rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.win-duo span {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.win-duo strong {
+  font-size: 0.95rem;
+}
+
+.win-duo em {
+  font-style: normal;
+  font-size: 0.8rem;
+  opacity: 0.88;
+  line-height: 1.35;
 }
 
 .food-mosaic {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.65rem;
-  margin-top: 1.35rem;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
 }
 
 .food-tile {
@@ -903,7 +939,7 @@ body.auth-page .site-header {
     width: 100%;
   }
 
-  .food-mosaic {
-    grid-template-columns: 1fr 1fr;
+  .win-duo {
+    grid-template-columns: 1fr;
   }
 }
