@@ -3,3 +3,127 @@ document.querySelectorAll("form").forEach((form) => {
     e.preventDefault();
   });
 });
+
+function showError(message) {
+  const el = document.querySelector("[data-error]");
+  if (!el) {
+    return;
+  }
+  el.hidden = !message;
+  el.textContent = message || "";
+}
+
+function homeFor(user) {
+  return user.role === "admin" ? "admin.html" : "feed.html";
+}
+
+function applyUser(user) {
+  document.querySelectorAll("[data-credits]").forEach((el) => {
+    el.textContent = String(user.credits);
+  });
+  document.querySelectorAll("[data-admin-only]").forEach((el) => {
+    el.hidden = user.role !== "admin";
+  });
+}
+
+function setBusy(form, busy) {
+  form.querySelectorAll("button[type='submit']").forEach((btn) => {
+    btn.disabled = busy;
+  });
+}
+
+function wireLogout() {
+  document.querySelectorAll("[data-logout]").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      try {
+        await API.logout();
+      } finally {
+        window.location.href = "index.html";
+      }
+    });
+  });
+}
+
+async function requireSession() {
+  try {
+    const user = await API.me();
+    applyUser(user);
+    if (
+      window.location.pathname.endsWith("admin.html") &&
+      user.role !== "admin"
+    ) {
+      window.location.href = "feed.html";
+      return user;
+    }
+    return user;
+  } catch (err) {
+    if (err.status === 401 || err.status === 0) {
+      window.location.href = "index.html";
+    }
+    throw err;
+  }
+}
+
+if (window.location.protocol === "file:") {
+  showError(
+    "Μην ανοίγεις το αρχείο απευθείας. Πήγαινε στο http://localhost/unibite/public/"
+  );
+}
+
+const loginForm = document.getElementById("login-form");
+const registerForm = document.getElementById("register-form");
+
+if (loginForm || registerForm) {
+  API.me()
+    .then((user) => {
+      window.location.href = homeFor(user);
+    })
+    .catch(() => {});
+}
+
+if (loginForm) {
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showError("");
+    const data = new FormData(loginForm);
+    setBusy(loginForm, true);
+    try {
+      const user = await API.login({
+        email: String(data.get("email") || "").trim(),
+        password: String(data.get("password") || ""),
+      });
+      window.location.replace(homeFor(user));
+    } catch (err) {
+      showError(err.message || "Αποτυχία σύνδεσης");
+    } finally {
+      setBusy(loginForm, false);
+    }
+  });
+}
+
+if (registerForm) {
+  registerForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showError("");
+    const data = new FormData(registerForm);
+    setBusy(registerForm, true);
+    try {
+      const user = await API.register({
+        name: String(data.get("name") || "").trim(),
+        email: String(data.get("email") || "").trim(),
+        password: String(data.get("password") || ""),
+      });
+      window.location.replace(homeFor(user));
+    } catch (err) {
+      showError(err.message || "Αποτυχία εγγραφής");
+    } finally {
+      setBusy(registerForm, false);
+    }
+  });
+}
+
+if (!loginForm && !registerForm) {
+  requireSession();
+  wireLogout();
+}

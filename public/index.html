@@ -13,11 +13,13 @@
   </header>
   <main class="layout-narrow">
     <h1>Σύνδεση / Εγγραφή</h1>
+    <p class="error" data-error hidden></p>
     <form id="login-form" class="card">
       <h2>Σύνδεση</h2>
-      <label>Email <input type="email" name="email" required></label>
-      <label>Κωδικός <input type="password" name="password" required></label>
+      <label>Email <input type="email" name="email" autocomplete="username" required></label>
+      <label>Κωδικός <input type="password" name="password" autocomplete="current-password" required></label>
       <button type="submit">Σύνδεση</button>
+      <p class="hint">Demo: student@unibite.local — κωδικός password</p>
     </form>
     <form id="register-form" class="card">
       <h2>Εγγραφή φοιτητή</h2>
@@ -27,9 +29,8 @@
       <button type="submit">Εγγραφή</button>
       <p class="hint">Νέος φοιτητής ξεκινά με 5 πόντους.</p>
     </form>
-    <p class="error" data-error hidden></p>
   </main>
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -133,3 +133,16 @@ button {
 .error {
   color: #b91c1c;
 }
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.site-header [data-logout] {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+}
