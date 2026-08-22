@@ -1,4 +1,4 @@
-const CAMPUS = { lat: 37.978, lng: 23.783 };
+const CAMPUS = { lat: 38.2885, lng: 21.7865 };
 
 function initMap(el, options) {
   if (typeof L === "undefined") {
@@ -7,7 +7,7 @@ function initMap(el, options) {
   }
   const map = L.map(el).setView(
     [options.lat ?? CAMPUS.lat, options.lng ?? CAMPUS.lng],
-    options.zoom ?? 14
+    options.zoom ?? 12
   );
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "&copy; OpenStreetMap",
@@ -460,6 +460,96 @@ async function loadCookRequests() {
   }
 }
 
+function parseSqlDate(value) {
+  if (!value) {
+    return null;
+  }
+  const d = new Date(String(value).replace(" ", "T"));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function formatCountdown(ms) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+
+function paintCountdown(cd) {
+  const end = parseSqlDate(cd.dataset.deadline);
+  if (!end) {
+    cd.classList.remove("is-urgent", "is-expired");
+    cd.textContent = "Βαθμολόγησε εντός 48 ωρών από την παραλαβή.";
+    return;
+  }
+  const left = end.getTime() - Date.now();
+  cd.classList.toggle("is-urgent", left > 0 && left < 6 * 3600 * 1000);
+  cd.classList.toggle("is-expired", left <= 0);
+  if (left <= 0) {
+    cd.textContent = "Η προθεσμία 48 ωρών έληξε — θα αφαιρεθεί 1 πόντος.";
+  } else {
+    cd.innerHTML = "";
+    cd.append("Υπόλοιπο 48ώρου: ");
+    const time = document.createElement("time");
+    time.className = "countdown-time";
+    time.dateTime = cd.dataset.deadline;
+    time.textContent = formatCountdown(left);
+    cd.appendChild(time);
+  }
+}
+
+function createStarRating(selected, interactive, onPick) {
+  const wrap = document.createElement("div");
+  wrap.className = "star-rating" + (interactive ? " is-interactive" : "");
+  wrap.setAttribute("role", interactive ? "radiogroup" : "img");
+  wrap.setAttribute("aria-label", "Βαθμολογία 1 έως 5 αστέρια");
+  let hover = 0;
+
+  function paint() {
+    [...wrap.children].forEach((btn, i) => {
+      const n = i + 1;
+      const on = hover ? n <= hover : n <= selected;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-checked", interactive && n === selected ? "true" : "false");
+    });
+  }
+
+  for (let s = 1; s <= 5; s += 1) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "star-btn";
+    btn.dataset.star = String(s);
+    btn.textContent = "★";
+    btn.setAttribute("aria-label", `${s} αστέρ${s === 1 ? "ι" : "ια"}`);
+    if (interactive) {
+      btn.setAttribute("role", "radio");
+      btn.addEventListener("mouseenter", () => {
+        hover = s;
+        paint();
+      });
+      btn.addEventListener("click", () => {
+        selected = s;
+        hover = 0;
+        paint();
+        onPick(s);
+      });
+    } else {
+      btn.tabIndex = -1;
+    }
+    wrap.appendChild(btn);
+  }
+  if (interactive) {
+    wrap.addEventListener("mouseleave", () => {
+      hover = 0;
+      paint();
+    });
+  }
+  paint();
+  return wrap;
+}
+
 async function initMyRequests() {
   const root = document.getElementById("my-requests");
   async function load() {
@@ -480,31 +570,29 @@ async function initMyRequests() {
       p.textContent = `${req.cook_name} · ${statusLabel(req.status)}`;
       card.appendChild(p);
       if (req.can_rate) {
-        const row = document.createElement("div");
-        row.className = "btn-row";
-        for (let s = 1; s <= 5; s += 1) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "btn-secondary";
-          b.textContent = `${s}★`;
-          b.addEventListener("click", async () => {
-            try {
-              await API.rate(req.id, s);
-              await refreshUser();
-              await load();
-            } catch (e) {
-              showError(e.message);
-            }
-          });
-          row.appendChild(b);
-        }
+        const cd = document.createElement("p");
+        cd.className = "countdown";
+        cd.dataset.deadline = req.rate_deadline || "";
+        paintCountdown(cd);
+        card.appendChild(cd);
+        const stars = createStarRating(0, true, async (s) => {
+          try {
+            await API.rate(req.id, s);
+            await refreshUser();
+            await load();
+          } catch (e) {
+            showError(e.message);
+          }
+        });
+        card.appendChild(stars);
         const hint = document.createElement("p");
         hint.className = "hint";
-        hint.textContent = "Βαθμολόγησε εντός 48 ωρών, αλλιώς χάνεις 1 πόντο.";
+        hint.textContent = "Πάτησε αστέρια για βαθμολογία 1–5.";
         card.appendChild(hint);
-        card.appendChild(row);
       } else if (req.stars) {
+        card.appendChild(createStarRating(req.stars, false));
         const r = document.createElement("p");
+        r.className = "hint";
         r.textContent = `Η βαθμολογία σου: ${req.stars}/5`;
         card.appendChild(r);
       }
@@ -512,6 +600,9 @@ async function initMyRequests() {
     });
   }
   await load();
+  setInterval(() => {
+    root.querySelectorAll(".countdown[data-deadline]").forEach(paintCountdown);
+  }, 1000);
 }
 
 async function initAdmin() {

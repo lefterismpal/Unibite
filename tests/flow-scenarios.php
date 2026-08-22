@@ -35,8 +35,8 @@ $created = tests_http('POST', LIST_URL, [
     'title' => 'Flow Φακές',
     'pickup_text' => 'Εστία Α',
     'pickup_time' => date('Y-m-d H:i:s', time() + 7200),
-    'lat' => 37.9684,
-    'lng' => 23.7782,
+    'lat' => 38.2948,
+    'lng' => 21.7882,
     'portions_total' => 2,
 ], $cook);
 tests_assert('δημιουργία αγγελίας', $created['status'] === 201, (string) $created['status']);
@@ -85,8 +85,8 @@ $created2 = tests_http('POST', LIST_URL, [
     'title' => 'Flow Ομελέτα',
     'pickup_text' => 'Βιβλιοθήκη',
     'pickup_time' => date('Y-m-d H:i:s', time() + 7200),
-    'lat' => 37.968,
-    'lng' => 23.78,
+    'lat' => 38.288,
+    'lng' => 21.786,
     'portions_total' => 1,
 ], $cook);
 $lid2 = (int) ($created2['json']['id'] ?? 0);

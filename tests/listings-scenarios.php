@@ -33,8 +33,8 @@ $created = tests_http('POST', LISTINGS_URL, [
     'notes' => 'Test listing',
     'pickup_text' => 'Κτίριο δοκιμής',
     'pickup_time' => $pickup,
-    'lat' => 37.978,
-    'lng' => 23.783,
+    'lat' => 38.2885,
+    'lng' => 21.7865,
     'portions_total' => 3,
     'allergens' => ['gluten', 'eggs'],
 ], $cook);
@@ -53,8 +53,8 @@ $hack = tests_http('POST', LISTINGS_URL . '?id=' . $listingId, [
     'title' => 'Hacked',
     'pickup_text' => 'x',
     'pickup_time' => $pickup,
-    'lat' => 37.97,
-    'lng' => 23.78,
+    'lat' => 38.29,
+    'lng' => 21.79,
     'portions_total' => 3,
 ], $student);
 tests_assert('HTTP 403', $hack['status'] === 403, 'status=' . $hack['status']);
@@ -70,7 +70,7 @@ tests_assert('δεν είναι στο feed', !in_array($listingId, $ids2, true)
 tests_line('Σενάριο L6: 48ωρο → deleted, όχι στο feed');
 db()->prepare(
     'INSERT INTO listings (cook_id, title, notes, portions_total, portions_available, pickup_text, lat, lng, pickup_time, created_at)
-     VALUES (2, \'Scenario Παλιά\', NULL, 2, 2, \'Εστία\', 37.97, 23.78, DATE_ADD(NOW(), INTERVAL 1 HOUR), DATE_SUB(NOW(), INTERVAL 50 HOUR))'
+     VALUES (2, \'Scenario Παλιά\', NULL, 2, 2, \'Εστία\', 38.29, 21.79, DATE_ADD(NOW(), INTERVAL 1 HOUR), DATE_SUB(NOW(), INTERVAL 50 HOUR))'
 )->execute();
 $oldId = (int) db()->lastInsertId();
 $old = tests_http('GET', LISTINGS_URL . '?id=' . $oldId, null, $cook);
@@ -80,7 +80,7 @@ $ids3 = array_map(static fn($r) => (int) $r['id'], $feed3['json']);
 tests_assert('παλιά όχι στο feed', !in_array($oldId, $ids3, true));
 
 tests_line('Σενάριο L7: Απόσταση Haversine');
-$near = tests_http('GET', LISTINGS_URL . '?lat=37.978&lng=23.783&limit=20', null, $student);
+$near = tests_http('GET', LISTINGS_URL . '?lat=38.2885&lng=21.7865&limit=20', null, $student);
 tests_assert('HTTP 200 distance', $near['status'] === 200);
 if (isset($near['json'][0])) {
     tests_assert('έχει distance_km', isset($near['json'][0]['distance_km']));

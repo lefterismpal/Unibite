@@ -42,7 +42,20 @@ function request_payload(array $row): array
         'consumer_name' => $row['consumer_name'] ?? null,
         'stars' => isset($row['stars']) && $row['stars'] !== null ? (int) $row['stars'] : null,
         'can_rate' => ($row['status'] ?? '') === 'picked_up' && $row['stars'] === null,
+        'rate_deadline' => rating_deadline($row),
     ];
+}
+
+function rating_deadline(array $row): ?string
+{
+    if (($row['status'] ?? '') !== 'picked_up' || empty($row['picked_up_at'])) {
+        return null;
+    }
+    $start = strtotime((string) $row['picked_up_at']);
+    if ($start === false) {
+        return null;
+    }
+    return date('Y-m-d H:i:s', $start + 48 * 3600);
 }
 
 function requests_for_consumer(int $userId): array

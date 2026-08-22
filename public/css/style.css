@@ -233,10 +233,65 @@ button:disabled {
   gap: 0.45rem;
 }
 
-.demo-chip {
-  min-height: 2.25rem;
-  padding: 0.35rem 0.7rem;
-  font-size: 0.85rem;
+.star-rating {
+  display: flex;
+  gap: 0.15rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+button.star-btn {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: #d6d3d1;
+  font-size: 2rem;
+  line-height: 1;
+  min-height: 0;
+  padding: 0.1rem 0.15rem;
+  cursor: default;
+}
+
+.star-rating:not(.is-interactive) button.star-btn {
+  pointer-events: none;
+}
+
+.star-rating.is-interactive button.star-btn {
+  cursor: pointer;
+}
+
+button.star-btn.is-on {
+  color: #f59e0b;
+  text-shadow: 0 0 0.35rem rgba(245, 158, 11, 0.45);
+}
+
+button.star-btn:hover,
+button.star-btn:focus {
+  background: none;
+  color: #fbbf24;
+}
+
+button.star-btn.is-on:hover,
+button.star-btn.is-on:focus {
+  color: #f59e0b;
+}
+
+.countdown {
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0.35rem 0;
+}
+
+.countdown-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.countdown.is-urgent {
+  color: #c2410c;
+}
+
+.countdown.is-expired {
+  color: #b91c1c;
 }
 
 .btn-danger {
