@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Feed</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body data-page="feed">
   <header class="site-header">
@@ -16,6 +16,13 @@
       <a href="my-requests.html">Αιτήματά μου</a>
       <a href="admin.html" data-admin-only hidden>Admin</a>
     </nav>
+    <p class="whoami" data-whoami hidden title="">
+      <span class="whoami-avatar" data-user-initial aria-hidden="true">?</span>
+      <span class="whoami-text">
+        <strong data-user-name>—</strong>
+        <span class="whoami-role" data-user-role></span>
+      </span>
+    </p>
     <p class="credits">Πόντοι: <span data-credits>—</span></p>
     <button type="button" data-logout>Αποσύνδεση</button>
   </header>
@@ -54,7 +61,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/allergens.js?v=3"></script>
   <script src="js/api.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=5"></script>
   <script src="js/pages.js?v=6"></script>
 </body>
 </html>

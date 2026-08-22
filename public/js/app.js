@@ -26,9 +26,27 @@ function homeFor(user) {
   return user.role === "admin" ? "admin.html" : "feed.html";
 }
 
+function roleLabel(role) {
+  return role === "admin" ? "Διαχειριστής" : "Φοιτητής";
+}
+
 function applyUser(user) {
   document.querySelectorAll("[data-credits]").forEach((el) => {
     el.textContent = String(user.credits);
+  });
+  document.querySelectorAll("[data-user-name]").forEach((el) => {
+    el.textContent = user.name || "";
+  });
+  document.querySelectorAll("[data-user-role]").forEach((el) => {
+    el.textContent = roleLabel(user.role);
+  });
+  document.querySelectorAll("[data-user-initial]").forEach((el) => {
+    const name = String(user.name || "?").trim();
+    el.textContent = name.charAt(0).toUpperCase();
+  });
+  document.querySelectorAll("[data-whoami]").forEach((el) => {
+    el.hidden = false;
+    el.title = user.email || "";
   });
   document.querySelectorAll("[data-admin-only]").forEach((el) => {
     el.hidden = user.role !== "admin";

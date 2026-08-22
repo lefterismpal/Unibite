@@ -43,8 +43,47 @@ nav {
   gap: 0.75rem;
 }
 
+.whoami {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0 auto;
+  min-width: 0;
+}
+
+.whoami-avatar {
+  flex: 0 0 auto;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.whoami-text {
+  display: grid;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.whoami-text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+}
+
+.whoami-role {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .credits {
-  margin-left: auto;
+  margin-left: 0;
   font-weight: 600;
 }
 
@@ -380,8 +419,13 @@ nav a:hover {
     flex-wrap: wrap;
   }
 
+  .whoami,
   .credits {
     margin-left: 0;
+  }
+
+  .whoami-text strong {
+    max-width: none;
   }
 
   button,
