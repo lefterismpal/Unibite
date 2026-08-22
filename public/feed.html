@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Feed</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body data-page="feed">
   <header class="site-header">
@@ -31,33 +31,72 @@
       <h1>Αγγελίες</h1>
       <p class="error" data-error hidden></p>
       <p class="ok" data-ok hidden></p>
-      <div class="filters card">
-        <h2 class="filters-title">Κοντά σου</h2>
-        <p class="hint filters-lead">Πάτα «Είμαι εδώ» ή κάνε κλικ στον χάρτη για σημείο αναφοράς. Μετά η λίστα ταξινομείται από την πιο κοντινή αγγελία.</p>
-        <div class="filter-actions">
-          <button type="button" id="use-my-location" class="btn-secondary">Είμαι εδώ</button>
+      <div class="filters" id="filters-box">
+        <div class="filter-bar">
+          <div class="filter-intro">
+            <span class="filter-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"></path>
+                <circle cx="12" cy="9.8" r="2.2"></circle>
+              </svg>
+            </span>
+            <div>
+              <h2 class="filters-title">Κοντά σου</h2>
+              <p class="filters-lead">Βρες μερίδες γύρω από εσένα — ή πάτα έναν πινέζα στον χάρτη.</p>
+            </div>
+          </div>
+          <button type="button" id="use-my-location" class="btn-locate">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            </svg>
+            <span data-locate-label>Είμαι εδώ</span>
+          </button>
         </div>
-        <div class="filter-fields">
-          <label>Ακτίνα αναζήτησης
-            <select id="radius-km">
-              <option value="">Χωρίς όριο απόστασης</option>
-              <option value="1">1 χλμ — πολύ κοντά</option>
-              <option value="2">2 χλμ</option>
-              <option value="5" selected>5 χλμ</option>
-              <option value="10">10 χλμ</option>
-            </select>
-            <span class="filter-field-hint">Κρατά μόνο αγγελίες μέσα σε αυτόν τον κύκλο.</span>
+        <div class="filter-pills">
+          <label class="filter-pill filter-pill-radius">
+            <span class="filter-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <circle cx="12" cy="12" r="7"></circle>
+                <circle cx="12" cy="12" r="11"></circle>
+              </svg>
+            </span>
+            <span class="filter-pill-copy">
+              <small>Ακτίνα</small>
+              <select id="radius-km">
+                <option value="">Χωρίς όριο</option>
+                <option value="1">1 χλμ — πολύ κοντά</option>
+                <option value="2">2 χλμ</option>
+                <option value="5" selected>5 χλμ</option>
+                <option value="10">10 χλμ</option>
+              </select>
+            </span>
           </label>
-          <label>Πόσες αγγελίες
-            <select id="result-limit">
-              <option value="10">Μέχρι 10</option>
-              <option value="20" selected>Μέχρι 20</option>
-              <option value="50">Μέχρι 50</option>
-            </select>
-            <span class="filter-field-hint">Πόσες θα φανούν στη λίστα και στον χάρτη.</span>
+          <label class="filter-pill filter-pill-count">
+            <span class="filter-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <path d="M8 9h8M8 13h8M8 17h5"></path>
+              </svg>
+            </span>
+            <span class="filter-pill-copy">
+              <small>Πόσες αγγελίες</small>
+              <select id="result-limit">
+                <option value="10">Μέχρι 10</option>
+                <option value="20" selected>Μέχρι 20</option>
+                <option value="50">Μέχρι 50</option>
+              </select>
+            </span>
           </label>
         </div>
-        <p class="filter-status is-idle" id="filter-status" role="status">Δεν έχει οριστεί σημείο ακόμη — η ακτίνα δεν εφαρμόζεται. Φαίνονται οι πιο πρόσφατες αγγελίες.</p>
+        <p class="filter-status is-idle" id="filter-status" role="status">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v4l3 2"></path>
+          </svg>
+          <span id="filter-status-text">Χωρίς σημείο ακόμη — φαίνονται οι πιο πρόσφατες αγγελίες. Η ακτίνα θα μετρήσει μετά το «Είμαι εδώ» ή κλικ στον χάρτη.</span>
+        </p>
       </div>
       <div id="listing-cards" class="card-list"></div>
     </section>
@@ -70,6 +109,6 @@
   <script src="js/allergens.js?v=3"></script>
   <script src="js/api.js?v=3"></script>
   <script src="js/app.js?v=5"></script>
-  <script src="js/pages.js?v=9"></script>
+  <script src="js/pages.js?v=10"></script>
 </body>
 </html>

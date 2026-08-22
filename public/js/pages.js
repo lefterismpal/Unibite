@@ -114,7 +114,11 @@ async function initFeed(user) {
 
   function updateFilterStatus(count) {
     const el = document.getElementById("filter-status");
-    if (!el) {
+    const text = document.getElementById("filter-status-text");
+    const box = document.getElementById("filters-box");
+    const locateBtn = document.getElementById("use-my-location");
+    const locateLabel = document.querySelector("[data-locate-label]");
+    if (!el || !text) {
       return;
     }
     const radius = document.getElementById("radius-km")?.value;
@@ -123,15 +127,25 @@ async function initFeed(user) {
       typeof count === "number" ? ` Εμφανίζονται ${count}.` : "";
     if (!origin.lat) {
       el.classList.add("is-idle");
-      el.textContent =
-        `Δεν έχει οριστεί σημείο ακόμη — η ακτίνα δεν εφαρμόζεται. Φαίνονται μέχρι ${limit} πιο πρόσφατες αγγελίες.`;
+      box?.classList.remove("is-live");
+      locateBtn?.classList.remove("is-on");
+      if (locateLabel) {
+        locateLabel.textContent = "Είμαι εδώ";
+      }
+      text.textContent =
+        "Χωρίς σημείο ακόμη — φαίνονται οι πιο πρόσφατες αγγελίες. Η ακτίνα θα μετρήσει μετά το «Είμαι εδώ» ή κλικ στον χάρτη.";
       return;
     }
     el.classList.remove("is-idle");
+    box?.classList.add("is-live");
+    locateBtn?.classList.add("is-on");
+    if (locateLabel) {
+      locateLabel.textContent = "Θέση ενεργή";
+    }
     if (radius) {
-      el.textContent = `Από το σημείο σου: αγγελίες εντός ${radius} χλμ, μέχρι ${limit}.${shown}`;
+      text.textContent = `Ψάχνεις εντός ${radius} χλμ από το σημείο σου, μέχρι ${limit} αγγελίες.${shown}`;
     } else {
-      el.textContent = `Από το σημείο σου: όλες οι αποστάσεις (πρώτα οι κοντινές), μέχρι ${limit}.${shown}`;
+      text.textContent = `Από το σημείο σου, πρώτα οι πιο κοντινές · μέχρι ${limit} αγγελίες.${shown}`;
     }
   }
 
