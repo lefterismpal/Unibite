@@ -453,11 +453,43 @@ async function initCook(user) {
     lat: Number(latInput.value) || CAMPUS.lat,
     lng: Number(lngInput.value) || CAMPUS.lng,
   };
+  const pickupInput = form.querySelector('[name="pickup_time"]');
+  let pickupPicker = null;
+  if (pickupInput && typeof flatpickr === "function") {
+    pickupPicker = flatpickr(pickupInput, {
+      enableTime: true,
+      time_24hr: true,
+      dateFormat: "Y-m-d H:i",
+      altInput: true,
+      altFormat: "j F Y · H:i",
+      locale:
+        flatpickr.l10ns && flatpickr.l10ns.gr ? flatpickr.l10ns.gr : undefined,
+      minDate: "today",
+      minuteIncrement: 5,
+      disableMobile: true,
+      defaultHour: 13,
+      defaultMinute: 0,
+    });
+  }
+
+  function setPickupTime(value) {
+    if (pickupPicker) {
+      if (value) {
+        pickupPicker.setDate(value, false);
+      } else {
+        pickupPicker.clear();
+      }
+      return;
+    }
+    if (pickupInput) {
+      pickupInput.value = value || "";
+    }
+  }
 
   box.innerHTML = "";
   ALLERGENS.forEach((a) => {
     const lab = document.createElement("label");
-    lab.className = "check";
+    lab.className = "check allergen-chip";
     const cb = document.createElement("input");
     cb.type = "checkbox";
     cb.name = "allergens[]";
@@ -508,7 +540,12 @@ async function initCook(user) {
     editId = null;
     form.reset();
     form.querySelector("h2").textContent = "Νέα αγγελία";
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) {
+      submit.textContent = "Δημοσίευση αγγελίας";
+    }
     preview.hidden = true;
+    setPickupTime("");
     if (marker) {
       marker.setLatLng([CAMPUS.lat, CAMPUS.lng]);
       latInput.value = CAMPUS.lat.toFixed(7);
@@ -578,12 +615,15 @@ async function initCook(user) {
   function fillForm(item) {
     editId = item.id;
     form.querySelector("h2").textContent = "Επεξεργασία αγγελίας";
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) {
+      submit.textContent = "Αποθήκευση αλλαγών";
+    }
     form.querySelector('[name="title"]').value = item.title;
     form.querySelector('[name="notes"]').value = item.notes || "";
     form.querySelector('[name="pickup_text"]').value = item.pickup_text;
     form.querySelector('[name="portions_total"]').value = item.portions_total;
-    const dt = String(item.pickup_time).replace(" ", "T").slice(0, 16);
-    form.querySelector('[name="pickup_time"]').value = dt;
+    setPickupTime(item.pickup_time);
     latInput.value = item.lat;
     lngInput.value = item.lng;
     if (marker) {

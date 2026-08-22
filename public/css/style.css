@@ -950,4 +950,239 @@ body.auth-page .site-header {
   .win-duo {
     grid-template-columns: 1fr;
   }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.listing-form {
+  gap: 1.15rem;
+  padding: 0;
+  overflow: hidden;
+}
+
+.form-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem 1.15rem;
+  background: linear-gradient(135deg, #ecfdf5, #fff7ed);
+  border-bottom: 1px solid #e7e5e4;
+}
+
+.form-hero h2 {
+  margin: 0;
+}
+
+.form-hero .hint {
+  margin: 0.2rem 0 0;
+}
+
+.form-hero-icon {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(15 118 110 / 10%);
+}
+
+.form-section {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0 1.15rem;
+}
+
+.form-section h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.form-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form-compact {
+  max-width: 9rem;
+}
+
+.listing-form input,
+.listing-form textarea {
+  background: #fafaf9;
+  border-color: #e7e5e4;
+}
+
+.listing-form input:focus,
+.listing-form textarea:focus {
+  outline: 2px solid #99f6e4;
+  border-color: #0f766e;
+  background: #fff;
+}
+
+.allergen-chip {
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem 0.4rem 0.45rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.allergen-chip input {
+  accent-color: var(--accent);
+}
+
+.allergen-chip:has(input:checked) {
+  background: #ccfbf1;
+  border-color: #0f766e;
+  color: #115e59;
+  font-weight: 600;
+}
+
+.photo-drop {
+  position: relative;
+  min-height: 7rem;
+  place-items: center;
+  border: 2px dashed #d6d3d1;
+  border-radius: 14px;
+  background: #fafaf9;
+  padding: 1.1rem;
+  cursor: pointer;
+}
+
+.photo-drop-copy {
+  display: grid;
+  gap: 0.15rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.photo-drop-copy strong {
+  color: var(--ink);
+}
+
+.photo-drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+}
+
+.listing-form .listing-photo {
+  width: 100%;
+  max-height: 14rem;
+}
+
+.map-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.listing-form .map-picker {
+  border: 1px solid #e7e5e4;
+  min-height: 16rem;
+}
+
+.form-actions {
+  padding: 0 1.15rem 1.15rem;
+}
+
+.form-actions button[type="submit"] {
+  min-width: 12rem;
+}
+
+@media (min-width: 720px) {
+  .form-row {
+    grid-template-columns: 1fr minmax(8rem, 12rem);
+    align-items: end;
+  }
+
+  .form-row .form-compact {
+    max-width: none;
+  }
+
+  .form-row-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.datetime-wrap {
+  position: relative;
+  display: block;
+}
+
+.datetime-wrap .datetime-icon {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  pointer-events: none;
+  display: grid;
+}
+
+.listing-form .datetime-wrap input,
+.listing-form input.flatpickr-input,
+.listing-form .flatpickr-input.form-control,
+.listing-form input.flatpickr-alt-input {
+  width: 100%;
+  padding-right: 2.4rem;
+  cursor: pointer;
+  background: #fafaf9;
+}
+
+.flatpickr-calendar {
+  border-radius: 14px;
+  border: 1px solid #e7e5e4;
+  box-shadow: 0 18px 40px rgb(28 25 23 / 16%);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-weekdays,
+span.flatpickr-weekday {
+  background: #ecfdf5;
+  color: #115e59;
+}
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+  fill: #0f766e;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.flatpickr-day.today {
+  border-color: #f59e0b;
+}
+
+.flatpickr-time input:hover,
+.flatpickr-time .flatpickr-hour:hover,
+.flatpickr-time .flatpickr-minute:hover,
+.flatpickr-time input:focus {
+  background: #ecfdf5;
+}
+
+.numInputWrapper span.arrowUp:after,
+.numInputWrapper span.arrowDown:after {
+  border-bottom-color: #0f766e;
 }

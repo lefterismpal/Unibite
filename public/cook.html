@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Μάγειρας</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body data-page="cook">
   <header class="site-header">
@@ -29,27 +30,80 @@
     <h1>Οι αγγελίες μου</h1>
     <p class="error" data-error hidden></p>
     <p class="ok" data-ok hidden></p>
-    <form id="listing-form" class="card">
-      <h2>Νέα αγγελία</h2>
-      <label>Τίτλος <input type="text" name="title" required maxlength="160"></label>
-      <label>Σημειώσεις <textarea name="notes" rows="3"></textarea></label>
-      <fieldset>
-        <legend>Αλλεργιογόνα (14 EU)</legend>
+    <form id="listing-form" class="card listing-form">
+      <div class="form-hero">
+        <span class="form-hero-icon" aria-hidden="true">🍲</span>
+        <div>
+          <h2>Νέα αγγελία</h2>
+          <p class="hint">Μοίρασε ό,τι περίσσεψε — πιάτο, σημείο και ώρα παραλαβής.</p>
+        </div>
+      </div>
+
+      <section class="form-section">
+        <h3>Το πιάτο</h3>
+        <div class="form-row">
+          <label>Τίτλος
+            <input type="text" name="title" required maxlength="160" placeholder="π.χ. Μουσακάς φούρνου">
+          </label>
+          <label class="form-compact">Μερίδες
+            <input type="number" name="portions_total" min="1" required placeholder="4">
+          </label>
+        </div>
+        <label>Σημειώσεις
+          <textarea name="notes" rows="3" placeholder="Υλικά, αν είναι ζεστό, αν χρειάζεται τάπερ…"></textarea>
+        </label>
+      </section>
+
+      <section class="form-section">
+        <h3>Αλλεργιογόνα</h3>
+        <p class="hint">Τα 14 της ΕΕ — τσέκαρε όσα περιέχει το φαγητό.</p>
         <div id="allergen-box" class="check-grid"></div>
-      </fieldset>
-      <label>Φωτογραφία (προαιρετικά)
-        <input type="file" name="photo" accept="image/*">
-      </label>
-      <img id="photo-preview" class="listing-photo" alt="Προεπισκόπηση" hidden>
-      <label>Κείμενο παραλαβής <input type="text" name="pickup_text" required placeholder="π.χ. Κτίριο Ηλεκτρολόγων, Παν. Πατρών"></label>
-      <label>Ώρα παραλαβής <input type="datetime-local" name="pickup_time" required></label>
-      <label>Μερίδες <input type="number" name="portions_total" min="1" required></label>
-      <p class="hint">Κλικ στον χάρτη (ή σύρε τον πινέζα) για το σημείο παραλαβής.</p>
-      <div id="picker-map" class="map-canvas map-picker"></div>
-      <input type="hidden" name="lat" value="38.2885000">
-      <input type="hidden" name="lng" value="21.7865000">
-      <div class="btn-row">
-        <button type="submit">Αποθήκευση</button>
+      </section>
+
+      <section class="form-section">
+        <h3>Φωτογραφία</h3>
+        <label class="photo-drop">
+          <span class="photo-drop-copy">
+            <strong>Πρόσθεσε φωτογραφία</strong>
+            <em>Προαιρετικά · JPG ή PNG</em>
+          </span>
+          <input type="file" name="photo" accept="image/*">
+        </label>
+        <img id="photo-preview" class="listing-photo" alt="Προεπισκόπηση" hidden>
+      </section>
+
+      <section class="form-section">
+        <h3>Παραλαβή</h3>
+        <div class="form-row form-row-split">
+          <label>Πού θα το παραλάβουν
+            <input type="text" name="pickup_text" required placeholder="π.χ. Κτίριο Ηλεκτρολόγων, Παν. Πατρών">
+          </label>
+          <label class="datetime-field">Ώρα παραλαβής
+            <span class="datetime-wrap">
+              <input type="text" name="pickup_time" required placeholder="Επίλεξε ημέρα και ώρα" autocomplete="off">
+              <span class="datetime-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M8 3v4M16 3v4M3 10h18"></path>
+                </svg>
+              </span>
+            </span>
+          </label>
+        </div>
+        <p class="map-hint">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"></path>
+            <circle cx="12" cy="9.8" r="2.2"></circle>
+          </svg>
+          Κλικ στον χάρτη ή σύρε τον πινέζα για το ακριβές σημείο.
+        </p>
+        <div id="picker-map" class="map-canvas map-picker"></div>
+        <input type="hidden" name="lat" value="38.2885000">
+        <input type="hidden" name="lng" value="21.7865000">
+      </section>
+
+      <div class="btn-row form-actions">
+        <button type="submit">Δημοσίευση αγγελίας</button>
         <button type="button" id="cancel-edit" class="btn-secondary">Καθαρισμός φόρμας</button>
       </div>
     </form>
@@ -63,9 +117,11 @@
     </section>
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/gr.js"></script>
   <script src="js/allergens.js?v=4"></script>
   <script src="js/api.js?v=3"></script>
   <script src="js/app.js?v=5"></script>
-  <script src="js/pages.js?v=12"></script>
+  <script src="js/pages.js?v=14"></script>
 </body>
 </html>
