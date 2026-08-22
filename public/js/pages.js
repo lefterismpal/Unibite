@@ -27,6 +27,112 @@ function listingPhoto(item) {
   return img;
 }
 
+function enhanceFilterSelect(select) {
+  if (!select || select.dataset.enhanced) {
+    return;
+  }
+  select.dataset.enhanced = "1";
+  const wrap = document.createElement("div");
+  wrap.className = "nice-select";
+  select.parentNode.insertBefore(wrap, select);
+  wrap.appendChild(select);
+  select.classList.add("nice-select-native");
+  select.tabIndex = -1;
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "nice-select-toggle";
+  toggle.setAttribute("aria-haspopup", "listbox");
+  toggle.setAttribute("aria-expanded", "false");
+  const valueEl = document.createElement("span");
+  valueEl.className = "nice-select-value";
+  const chevron = document.createElement("span");
+  chevron.className = "nice-select-chevron";
+  chevron.setAttribute("aria-hidden", "true");
+  chevron.innerHTML =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>';
+  toggle.append(valueEl, chevron);
+
+  const menu = document.createElement("ul");
+  menu.className = "nice-select-menu";
+  menu.setAttribute("role", "listbox");
+  menu.hidden = true;
+
+  function selectedOption() {
+    return select.options[select.selectedIndex];
+  }
+
+  function closeMenu() {
+    wrap.classList.remove("is-open");
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  }
+
+  function sync() {
+    const opt = selectedOption();
+    valueEl.textContent = opt ? opt.textContent : "";
+    [...menu.children].forEach((li) => {
+      const on = li.dataset.value === select.value;
+      li.classList.toggle("is-selected", on);
+      li.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  [...select.options].forEach((opt) => {
+    const li = document.createElement("li");
+    li.setAttribute("role", "option");
+    li.dataset.value = opt.value;
+    const title = document.createElement("strong");
+    title.textContent = opt.textContent;
+    li.appendChild(title);
+    if (opt.dataset.hint) {
+      const hint = document.createElement("small");
+      hint.textContent = opt.dataset.hint;
+      li.appendChild(hint);
+    }
+    li.addEventListener("click", (e) => {
+      e.stopPropagation();
+      select.value = opt.value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      sync();
+      closeMenu();
+    });
+    menu.appendChild(li);
+  });
+
+  toggle.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const open = wrap.classList.contains("is-open");
+    document.querySelectorAll(".nice-select.is-open").forEach((el) => {
+      el.classList.remove("is-open");
+      const m = el.querySelector(".nice-select-menu");
+      const t = el.querySelector(".nice-select-toggle");
+      if (m) {
+        m.hidden = true;
+      }
+      if (t) {
+        t.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (!open) {
+      wrap.classList.add("is-open");
+      menu.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+
+  document.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  wrap.append(toggle, menu);
+  sync();
+}
+
 async function initFeed(user) {
   const cards = document.getElementById("listing-cards");
   const mapEl = document.getElementById("map");
@@ -321,6 +427,9 @@ async function initFeed(user) {
       () => showError("Δεν ήταν δυνατή η ανάγνωση τοποθεσίας.")
     );
   });
+
+  enhanceFilterSelect(document.getElementById("radius-km"));
+  enhanceFilterSelect(document.getElementById("result-limit"));
 
   document.getElementById("radius-km")?.addEventListener("change", () => {
     syncRadiusCircle();

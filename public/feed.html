@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Feed</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body data-page="feed">
   <header class="site-header">
@@ -65,11 +65,11 @@
             <span class="filter-pill-copy">
               <small>Ακτίνα</small>
               <select id="radius-km">
-                <option value="">Χωρίς όριο</option>
-                <option value="1">1 χλμ — πολύ κοντά</option>
-                <option value="2">2 χλμ</option>
-                <option value="5" selected>5 χλμ</option>
-                <option value="10">10 χλμ</option>
+                <option value="" data-hint="όλες οι αποστάσεις, πρώτα οι κοντινές">Χωρίς όριο</option>
+                <option value="1" data-hint="με τα πόδια">1 χλμ</option>
+                <option value="2" data-hint="κοντινή γειτονιά">2 χλμ</option>
+                <option value="5" selected data-hint="campus / εστίες Ρίου">5 χλμ</option>
+                <option value="10" data-hint="μέχρι το κέντρο Πατρών">10 χλμ</option>
               </select>
             </span>
           </label>
@@ -83,9 +83,9 @@
             <span class="filter-pill-copy">
               <small>Πόσες αγγελίες</small>
               <select id="result-limit">
-                <option value="10">Μέχρι 10</option>
-                <option value="20" selected>Μέχρι 20</option>
-                <option value="50">Μέχρι 50</option>
+                <option value="10" data-hint="γρήγορη λίστα">Μέχρι 10</option>
+                <option value="20" selected data-hint="καλή ισορροπία">Μέχρι 20</option>
+                <option value="50" data-hint="δείξε περισσότερα">Μέχρι 50</option>
               </select>
             </span>
           </label>
@@ -109,6 +109,6 @@
   <script src="js/allergens.js?v=3"></script>
   <script src="js/api.js?v=3"></script>
   <script src="js/app.js?v=5"></script>
-  <script src="js/pages.js?v=10"></script>
+  <script src="js/pages.js?v=11"></script>
 </body>
 </html>
