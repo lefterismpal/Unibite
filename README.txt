@@ -23,6 +23,11 @@ UniBite — οδηγίες εκτέλεσης στο XAMPP
 - admin@unibite.local     (Admin)
 - cook@unibite.local      (Φοιτητής / μάγειρας)
 - student@unibite.local   (Φοιτητής / καταναλωτής)
+- giorgos@unibite.local, eleni@unibite.local, kostas@unibite.local,
+  alexandra@unibite.local, petros@unibite.local, sofia@unibite.local,
+  dimitris@unibite.local, anna@unibite.local
+
+Έξτρα δεδομένα: C:\xampp\php\php.exe sql\seed-variety.php
 
 Η ρύθμιση σύνδεσης MySQL είναι στο api/config.php
 (προεπιλογή XAMPP: host=127.0.0.1, user=root, password κενό).

@@ -31,8 +31,18 @@ PHP + MySQL εφαρμογή προσφοράς/ζήτησης μερίδων φ
 | Email | Ρόλος |
 | --- | --- |
 | admin@unibite.local | Admin |
-| cook@unibite.local | Φοιτητής (μάγειρας στα seed) |
-| student@unibite.local | Φοιτητής (καταναλωτής) |
+| cook@unibite.local | Φοιτητής (μάγειρας) |
+| student@unibite.local | Φοιτητής |
+| giorgos@unibite.local | Φοιτητής (μουσακάς / παστίτσιο) |
+| eleni@unibite.local | Φοιτητής (νηστίσιμα) |
+| kostas@unibite.local | Φοιτητής (σουβλάκι) |
+| alexandra@unibite.local | Φοιτητής (ριζότο / μπράουνις) |
+| petros@unibite.local | Φοιτητής |
+| sofia@unibite.local | Φοιτητής |
+| dimitris@unibite.local | Φοιτητής |
+| anna@unibite.local | Φοιτητής |
+
+Έξτρα demo (χρήστες, αγγελίες, αιτήματα, ratings): `sql/seed-variety.php` — τρέχει μία φορά.
 
 ## Τι κάνει η εφαρμογή
 

@@ -42,7 +42,7 @@ CREATE TABLE `credit_ledger` (
   KEY `idx_ledger_request` (`request_id`),
   CONSTRAINT `fk_ledger_request` FOREIGN KEY (`request_id`) REFERENCES `requests` (`id`),
   CONSTRAINT `fk_ledger_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -51,7 +51,7 @@ CREATE TABLE `credit_ledger` (
 
 LOCK TABLES `credit_ledger` WRITE;
 /*!40000 ALTER TABLE `credit_ledger` DISABLE KEYS */;
-INSERT INTO `credit_ledger` VALUES (1,1,5,'register',NULL,'2026-08-22 13:43:47'),(2,2,5,'register',NULL,'2026-08-22 13:43:47'),(3,3,5,'register',NULL,'2026-08-22 13:43:47'),(5,6,5,'register',NULL,'2026-08-22 14:55:05'),(7,3,-1,'request',1,'2026-08-22 15:20:17'),(8,2,1,'pickup',1,'2026-08-22 15:20:18'),(9,2,1,'rating_bonus',1,'2026-08-22 15:20:18'),(10,3,-1,'request',2,'2026-08-22 15:20:18'),(11,3,1,'reject',2,'2026-08-22 15:20:18');
+INSERT INTO `credit_ledger` VALUES (1,1,5,'register',NULL,'2026-08-22 13:43:47'),(2,2,5,'register',NULL,'2026-08-22 13:43:47'),(3,3,5,'register',NULL,'2026-08-22 13:43:47'),(5,6,5,'register',NULL,'2026-08-22 14:55:05'),(7,3,-1,'request',1,'2026-08-22 15:20:17'),(8,2,1,'pickup',1,'2026-08-22 15:20:18'),(9,2,1,'rating_bonus',1,'2026-08-22 15:20:18'),(10,3,-1,'request',2,'2026-08-22 15:20:18'),(11,3,1,'reject',2,'2026-08-22 15:20:18'),(13,3,-1,'request',3,'2026-08-22 15:26:45'),(14,3,-1,'request',4,'2026-08-22 15:26:49'),(15,11,5,'register',NULL,'2026-08-08 15:40:59'),(16,12,5,'register',NULL,'2026-08-09 15:40:59'),(17,13,5,'register',NULL,'2026-08-10 15:40:59'),(18,14,5,'register',NULL,'2026-08-11 15:40:59'),(19,15,5,'register',NULL,'2026-08-12 15:40:59'),(20,16,5,'register',NULL,'2026-08-13 15:40:59'),(21,17,5,'register',NULL,'2026-08-14 15:40:59'),(22,18,5,'register',NULL,'2026-08-15 15:40:59'),(23,13,-1,'request',5,'2026-08-21 19:41:00'),(24,11,1,'pickup',5,'2026-08-21 21:41:00'),(25,11,1,'rating_bonus',5,'2026-08-21 22:41:00'),(26,15,-1,'request',6,'2026-08-21 21:41:00'),(27,11,1,'pickup',6,'2026-08-21 23:41:00'),(28,11,1,'rating_bonus',6,'2026-08-22 00:41:00'),(29,3,-1,'request',7,'2026-08-22 13:41:00'),(30,17,-1,'request',8,'2026-08-22 03:41:00'),(31,12,1,'pickup',8,'2026-08-22 05:41:00'),(32,12,1,'rating_bonus',8,'2026-08-22 06:41:00'),(33,16,-1,'request',9,'2026-08-22 05:41:00'),(34,12,1,'pickup',9,'2026-08-22 07:41:00'),(35,18,-1,'request',10,'2026-08-22 12:41:00'),(36,12,-1,'request',11,'2026-08-22 07:41:00'),(37,13,1,'pickup',11,'2026-08-22 09:41:00'),(38,14,-1,'request',12,'2026-08-22 14:41:00'),(39,2,-1,'request',13,'2026-08-22 09:41:00'),(40,2,1,'reject',13,'2026-08-22 10:41:00'),(41,13,-1,'request',14,'2026-08-22 00:41:00'),(42,14,1,'pickup',14,'2026-08-22 02:41:00'),(43,14,1,'rating_bonus',14,'2026-08-22 03:41:00'),(44,18,-1,'request',15,'2026-08-22 01:41:00'),(45,14,1,'pickup',15,'2026-08-22 03:41:00'),(46,14,1,'rating_bonus',15,'2026-08-22 04:41:00'),(47,15,-1,'request',16,'2026-08-22 06:41:00'),(48,16,1,'pickup',16,'2026-08-22 08:41:00'),(49,16,1,'rating_bonus',16,'2026-08-22 09:41:00'),(50,11,-1,'request',17,'2026-08-22 13:41:00'),(51,17,-1,'request',18,'2026-08-22 08:41:00'),(52,17,-1,'no_show',18,'2026-08-22 09:41:00'),(53,14,-1,'request',19,'2026-08-22 14:41:00'),(54,12,-1,'request',20,'2026-08-22 04:41:00'),(55,2,1,'pickup',20,'2026-08-22 06:41:00'),(56,2,1,'rating_bonus',20,'2026-08-22 07:41:00'),(57,11,-1,'request',21,'2026-08-22 10:41:00'),(58,3,1,'pickup',21,'2026-08-22 12:41:00'),(59,3,1,'rating_bonus',21,'2026-08-22 13:41:00');
 /*!40000 ALTER TABLE `credit_ledger` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -76,7 +76,7 @@ CREATE TABLE `listing_allergens` (
 
 LOCK TABLES `listing_allergens` WRITE;
 /*!40000 ALTER TABLE `listing_allergens` DISABLE KEYS */;
-INSERT INTO `listing_allergens` VALUES (1,'eggs'),(1,'gluten'),(1,'milk'),(3,'eggs'),(3,'milk'),(4,'gluten'),(4,'milk'),(5,'celery');
+INSERT INTO `listing_allergens` VALUES (1,'eggs'),(1,'gluten'),(1,'milk'),(3,'eggs'),(3,'milk'),(4,'gluten'),(4,'milk'),(5,'celery'),(10,'eggs'),(10,'mustard'),(11,'eggs'),(11,'gluten'),(11,'milk'),(12,'eggs'),(12,'gluten'),(12,'milk'),(13,'gluten'),(15,'gluten'),(15,'sesame'),(16,'gluten'),(17,'celery'),(17,'eggs'),(18,'milk'),(19,'eggs'),(19,'gluten'),(19,'milk'),(20,'milk'),(21,'fish'),(22,'eggs'),(22,'gluten'),(22,'milk'),(23,'gluten'),(24,'gluten'),(24,'milk'),(27,'gluten'),(27,'milk'),(28,'eggs'),(28,'gluten'),(28,'milk');
 /*!40000 ALTER TABLE `listing_allergens` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -108,7 +108,7 @@ CREATE TABLE `listings` (
   CONSTRAINT `fk_listings_cook` FOREIGN KEY (`cook_id`) REFERENCES `users` (`id`),
   CONSTRAINT `chk_listings_portions_total` CHECK (`portions_total` > 0),
   CONSTRAINT `chk_listings_portions_avail` CHECK (`portions_available` <= `portions_total`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -117,7 +117,7 @@ CREATE TABLE `listings` (
 
 LOCK TABLES `listings` WRITE;
 /*!40000 ALTER TABLE `listings` DISABLE KEYS */;
-INSERT INTO `listings` VALUES (1,2,'Μακαρόνια με κιμά','Σπιτική μπολονέζ, λίγο τυρί από πάνω. Φέρτε δικό σας τάπερ αν γίνεται.',NULL,4,3,'Κτίριο Ηλεκτρολόγων ΕΜΠ, είσοδος Πλατείας, ισόγειο',37.9879000,23.7318000,'2026-08-22 16:43:47','2026-08-22 11:43:47',NULL),(2,2,'Φακές σούπα','Νηστίσιμη, χωρίς αλλεργιογόνα. Καυτερή προαιρετικά — πείτε το στο μήνυμα.',NULL,5,5,'Εστία Ζωγράφου, είσοδος Α, δίπλα στην καντίνα',37.9684000,23.7782000,'2026-08-22 18:43:47','2026-08-22 12:43:47',NULL),(3,2,'Ομελέτα λαχανικών','Αυγά, πιπεριά, ντομάτα. Έτοιμη ζεστή μέχρι την ώρα παραλαβής.',NULL,2,2,'Βιβλιοθήκη ΕΚΠΑ, εξωτερικός χώρος καφέ',37.9680000,23.7801000,'2026-08-22 17:43:47','2026-08-22 13:13:47',NULL),(4,2,'Πίτσα μαργαρίτα','Εξαντλήθηκαν οι μερίδες — μένει ορατή (γκριζαρισμένη) στο feed.',NULL,6,0,'Κτίριο Φυσικής, αίθουσα 201',37.9869000,23.7301000,'2026-08-22 15:43:47','2026-08-22 07:43:47',NULL),(5,2,'Κοτόπουλο λεμονάτο με ρύζι','Μερίδες σε τάπερ. Περιέχει σέλινο στο ζωμό.',NULL,3,3,'Πύλη Κατεχάκη ΕΜΠ, φυλάκιο',37.9892000,23.7340000,'2026-08-22 19:43:47','2026-08-22 13:43:47',NULL),(8,2,'Flow Φακές',NULL,NULL,2,1,'Εστία Α',37.9684000,23.7782000,'2026-08-22 16:20:17','2026-08-22 15:20:17',NULL),(9,2,'Flow Ομελέτα',NULL,NULL,1,1,'Βιβλιοθήκη',37.9680000,23.7800000,'2026-08-22 16:20:18','2026-08-22 15:20:18',NULL);
+INSERT INTO `listings` VALUES (1,2,'Μακαρόνια με κιμά','Σπιτική μπολονέζ, λίγο τυρί από πάνω. Φέρτε δικό σας τάπερ αν γίνεται.',NULL,4,3,'Κτίριο Ηλεκτρολόγων ΕΜΠ, είσοδος Πλατείας, ισόγειο',37.9879000,23.7318000,'2026-08-22 16:43:47','2026-08-22 11:43:47',NULL),(2,2,'Φακές σούπα','Νηστίσιμη, χωρίς αλλεργιογόνα. Καυτερή προαιρετικά — πείτε το στο μήνυμα.',NULL,5,5,'Εστία Ζωγράφου, είσοδος Α, δίπλα στην καντίνα',37.9684000,23.7782000,'2026-08-22 18:43:47','2026-08-22 12:43:47',NULL),(3,2,'Ομελέτα λαχανικών','Αυγά, πιπεριά, ντομάτα. Έτοιμη ζεστή μέχρι την ώρα παραλαβής.',NULL,2,2,'Βιβλιοθήκη ΕΚΠΑ, εξωτερικός χώρος καφέ',37.9680000,23.7801000,'2026-08-22 17:43:47','2026-08-22 13:13:47',NULL),(4,2,'Πίτσα μαργαρίτα','Εξαντλήθηκαν οι μερίδες — μένει ορατή (γκριζαρισμένη) στο feed.',NULL,6,0,'Κτίριο Φυσικής, αίθουσα 201',37.9869000,23.7301000,'2026-08-22 15:43:47','2026-08-22 07:43:47',NULL),(5,2,'Κοτόπουλο λεμονάτο με ρύζι','Μερίδες σε τάπερ. Περιέχει σέλινο στο ζωμό.',NULL,3,3,'Πύλη Κατεχάκη ΕΜΠ, φυλάκιο',37.9892000,23.7340000,'2026-08-22 19:43:47','2026-08-22 13:43:47',NULL),(8,2,'Flow Φακές',NULL,NULL,2,1,'Εστία Α',37.9684000,23.7782000,'2026-08-22 16:20:17','2026-08-22 15:20:17',NULL),(9,2,'Flow Ομελέτα',NULL,NULL,1,1,'Βιβλιοθήκη',37.9680000,23.7800000,'2026-08-22 16:20:18','2026-08-22 15:20:18',NULL),(10,3,'Γλυκοπατάτα Με Κοτόπουλο',NULL,'uploads/34ac97da96beff4b.png',3,3,'Υγιεινό. Νόστιμο και Χορταστικό',37.9780000,23.7830000,'2026-08-29 15:32:00','2026-08-22 15:30:18',NULL),(11,11,'Μουσακάς φούρνου','Με κιμά, μελιτζάνα και μπεσαμέλ. Ζεστός μέχρι τις 21:00.',NULL,5,4,'Κτίριο Χημικών Μηχανικών ΕΜΠ, είσοδος Α',37.9838000,23.7325000,'2026-08-22 19:40:59','2026-08-22 12:40:59',NULL),(12,11,'Παστίτσιο','Κλασικό κυριακάτικο. Μερίδες σε πυρίμαχο τάπερ.',NULL,4,4,'Πλατεία Καραϊσκάκη Πατησίων, στάση μετρό',37.9855000,23.7284000,'2026-08-22 21:40:59','2026-08-22 14:40:59',NULL),(13,12,'Χορτόπιτα νηστίσιμη','Χωρίς τυρί. Σπανάκι, πράσο, άνηθος.',NULL,6,6,'Εστία Ζωγράφου, πτέρυγα Β, ισόγειο',37.9678000,23.7769000,'2026-08-22 20:40:59','2026-08-22 13:40:59',NULL),(14,12,'Γεμιστά λαχανικών','Ντομάτα και πιπεριά, ρύζι και μυρωδικά. Vegan.',NULL,4,2,'Πάρκο Γουδή, είσοδος Μεσογείων',37.9832000,23.7688000,'2026-08-22 22:40:59','2026-08-22 11:40:59',NULL),(15,12,'Φαλάφελ με πίτα','Σπιτικά φαλάφελ, ταχίνι δίπλα. Δύο πίτες ανά μερίδα.',NULL,3,0,'Κάντινα Πολυτεχνειούπολης, ουρά αριστερά',37.9884000,23.7331000,'2026-08-22 17:40:59','2026-08-22 07:40:59',NULL),(16,13,'Σουβλάκι χοιρινό','Τρεις καλαμάκια, πίτα και ντομάτα. Καυτερή σως προαιρετικά.',NULL,8,5,'Κυλικείο Νομικής ΕΚΠΑ, πίσω αυλή',37.9801000,23.7339000,'2026-08-22 18:40:59','2026-08-22 13:40:59',NULL),(17,13,'Κοτόσουπα αυγολέμονο','Ζεστή κατσαρόλα. Περιέχει αυγό και σέλινο.',NULL,5,5,'Δωματιο 312, εστία Ιλισίων',37.9702000,23.7644000,'2026-08-22 23:40:59','2026-08-22 10:40:59',NULL),(18,14,'Ριζότο μανιταριών','Κρεμώδες, με παρμεζάνα. Μερίδα μεγάλο μπολ.',NULL,3,3,'Βιβλιοθήκη ΕΜΠ, εξωτερικά τραπέζια',37.9872000,23.7306000,'2026-08-22 19:40:59','2026-08-22 14:40:59',NULL),(19,14,'Μπράουνις σοκολάτας','Γλυκό μετά τη διάλεξη. Περιέχει αλεύρι, αυγά, βούτυρο.',NULL,10,7,'Κτίριο Αρχιτεκτόνων, φουαγιέ',37.9861000,23.7348000,'2026-08-22 20:40:59','2026-08-22 09:40:59',NULL),(20,15,'Χωριάτικη σαλάτα','Ντομάτα, αγγούρι, φέτα, ελιά. Ιδανικό για καύσωνα.',NULL,4,4,'Πανεπιστημιούπολη Ζωγράφου, σιντριβάνι',37.9669000,23.7812000,'2026-08-22 18:40:59','2026-08-22 15:40:59',NULL),(21,15,'Ψάρι πλακί','Τσιπούρα φούρνου με ντομάτα και πατάτα.',NULL,2,2,'Στάση μετρό Κατεχάκη, έξοδος 1',37.9921000,23.7764000,'2026-08-22 21:40:59','2026-08-22 12:40:59',NULL),(22,16,'Καρμπονάρα','Με αυγό και τυρί, χωρίς κρέμα. Φέρτε πιρούνι.',NULL,4,1,'Κτίριο Πληροφορικής ΕΚΠΑ, αίθουσα Α1',37.9688000,23.7665000,'2026-08-22 19:40:59','2026-08-22 13:40:59',NULL),(23,16,'Κέικ πορτοκάλι','Νηστίσιμο, χωρίς αυγά. Κομμάτια σε σακουλάκι.',NULL,8,8,'Είσοδος Πανεπιστημιούπολης, φυλάκιο',37.9695000,23.7718000,'2026-08-23 00:40:59','2026-08-22 11:40:59',NULL),(24,17,'Τοστ γαλοπούλα-τυρί','Γρήγορο σνακ. Εξαντλήθηκαν.',NULL,6,0,'Κυλικείο Φυσικής, ταμείο 2',37.9864000,23.7298000,'2026-08-22 16:40:59','2026-08-22 05:40:59',NULL),(25,18,'Φακές με ρύζι','Νηστίσιμο πιάτο ημέρας, λάδι και ξίδι στο πλάι.',NULL,5,5,'Εστία Ζωγράφου, είσοδος Γ',37.9681000,23.7790000,'2026-08-22 20:40:59','2026-08-22 14:40:59',NULL),(26,18,'Σπανακόρυζο','Λεμονάτο, με άνηθο. Μεγάλη μερίδα.',NULL,3,3,'Πλατεία Γουδή, παγκάκια',37.9810000,23.7702000,'2026-08-22 21:40:59','2026-08-22 13:40:59',NULL),(27,2,'Γιουβέτσι μοσχάρι','Κριθαράκι φούρνου. Μία κατσαρόλα ακόμα ζεστή.',NULL,4,3,'Κτίριο Ναυπηγών ΕΜΠ, ισόγειο',37.9849000,23.7356000,'2026-08-22 20:41:00','2026-08-22 12:41:00',NULL),(28,3,'Κολοκυθόπιτα','Γλυκιά, με κανέλα. Κομμάτια για καφέ.',NULL,6,6,'Καφετέρια Νομικής, έξω τραπεζάκια',37.9794000,23.7352000,'2026-08-22 19:41:00','2026-08-22 13:41:00',NULL);
 /*!40000 ALTER TABLE `listings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -137,7 +137,7 @@ CREATE TABLE `ratings` (
   UNIQUE KEY `uq_ratings_request` (`request_id`),
   CONSTRAINT `fk_ratings_request` FOREIGN KEY (`request_id`) REFERENCES `requests` (`id`),
   CONSTRAINT `chk_ratings_stars` CHECK (`stars` between 1 and 5)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -146,7 +146,7 @@ CREATE TABLE `ratings` (
 
 LOCK TABLES `ratings` WRITE;
 /*!40000 ALTER TABLE `ratings` DISABLE KEYS */;
-INSERT INTO `ratings` VALUES (1,1,5,'2026-08-22 15:20:18');
+INSERT INTO `ratings` VALUES (1,1,5,'2026-08-22 15:20:18'),(2,5,5,'2026-08-21 22:41:00'),(3,6,4,'2026-08-22 00:41:00'),(4,8,5,'2026-08-22 06:41:00'),(5,9,3,'2026-08-22 08:41:00'),(6,11,2,'2026-08-22 10:41:00'),(7,14,5,'2026-08-22 03:41:00'),(8,15,4,'2026-08-22 04:41:00'),(9,16,4,'2026-08-22 09:41:00'),(10,20,5,'2026-08-22 07:41:00'),(11,21,4,'2026-08-22 13:41:00');
 /*!40000 ALTER TABLE `ratings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -170,7 +170,7 @@ CREATE TABLE `requests` (
   KEY `idx_requests_consumer_status` (`consumer_id`,`status`),
   CONSTRAINT `fk_requests_consumer` FOREIGN KEY (`consumer_id`) REFERENCES `users` (`id`),
   CONSTRAINT `fk_requests_listing` FOREIGN KEY (`listing_id`) REFERENCES `listings` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -179,7 +179,7 @@ CREATE TABLE `requests` (
 
 LOCK TABLES `requests` WRITE;
 /*!40000 ALTER TABLE `requests` DISABLE KEYS */;
-INSERT INTO `requests` VALUES (1,8,3,'picked_up','2026-08-22 15:20:17','2026-08-22 15:20:17','2026-08-22 15:20:18'),(2,9,3,'rejected','2026-08-22 15:20:18','2026-08-22 15:20:18',NULL);
+INSERT INTO `requests` VALUES (1,8,3,'picked_up','2026-08-22 15:20:17','2026-08-22 15:20:17','2026-08-22 15:20:18'),(2,9,3,'rejected','2026-08-22 15:20:18','2026-08-22 15:20:18',NULL),(3,3,3,'pending','2026-08-22 15:26:45',NULL,NULL),(4,9,3,'pending','2026-08-22 15:26:49',NULL,NULL),(5,11,13,'picked_up','2026-08-21 19:41:00','2026-08-21 19:41:00','2026-08-21 20:41:00'),(6,11,15,'picked_up','2026-08-21 21:41:00','2026-08-21 21:41:00','2026-08-21 22:41:00'),(7,12,3,'pending','2026-08-22 13:41:00',NULL,NULL),(8,13,17,'picked_up','2026-08-22 03:41:00','2026-08-22 03:41:00','2026-08-22 04:41:00'),(9,14,16,'picked_up','2026-08-22 05:41:00','2026-08-22 05:41:00','2026-08-22 06:41:00'),(10,14,18,'approved','2026-08-22 12:41:00','2026-08-22 12:41:00',NULL),(11,16,12,'picked_up','2026-08-22 07:41:00','2026-08-22 07:41:00','2026-08-22 08:41:00'),(12,16,14,'pending','2026-08-22 14:41:00',NULL,NULL),(13,18,2,'rejected','2026-08-22 09:41:00','2026-08-22 09:41:00',NULL),(14,19,13,'picked_up','2026-08-22 00:41:00','2026-08-22 00:41:00','2026-08-22 01:41:00'),(15,19,18,'picked_up','2026-08-22 01:41:00','2026-08-22 01:41:00','2026-08-22 02:41:00'),(16,22,15,'picked_up','2026-08-22 06:41:00','2026-08-22 06:41:00','2026-08-22 07:41:00'),(17,22,11,'approved','2026-08-22 13:41:00','2026-08-22 13:41:00',NULL),(18,20,17,'no_show','2026-08-22 08:41:00','2026-08-22 08:41:00',NULL),(19,25,14,'pending','2026-08-22 14:41:00',NULL,NULL),(20,27,12,'picked_up','2026-08-22 04:41:00','2026-08-22 04:41:00','2026-08-22 05:41:00'),(21,28,11,'picked_up','2026-08-22 10:41:00','2026-08-22 10:41:00','2026-08-22 11:41:00');
 /*!40000 ALTER TABLE `requests` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -201,7 +201,7 @@ CREATE TABLE `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_users_email` (`email`),
   CONSTRAINT `chk_users_credits` CHECK (`credits` >= 0)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -210,7 +210,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Διαχειριστής UniBite','admin@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','admin',5,'2026-08-22 13:43:47'),(2,'Νίκος Παπαδόπουλος','cook@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',7,'2026-08-22 13:43:47'),(3,'Μαρία Κωνσταντίνου','student@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',4,'2026-08-22 13:43:47'),(6,'EIRINI ROUCHOTA','irene.rouh@gmail.com','$2y$10$V.clm7ig4Bs5BY9bmQtYnOAmMgAtWZDXBPvtlH6eHeRpm04SRE4Ka','student',5,'2026-08-22 14:55:05');
+INSERT INTO `users` VALUES (1,'Διαχειριστής UniBite','admin@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','admin',5,'2026-08-22 13:43:47'),(2,'Νίκος Παπαδόπουλος','cook@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',9,'2026-08-22 13:43:47'),(3,'Μαρία Κωνσταντίνου','student@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',3,'2026-08-22 13:43:47'),(6,'EIRINI ROUCHOTA','irene.rouh@gmail.com','$2y$10$V.clm7ig4Bs5BY9bmQtYnOAmMgAtWZDXBPvtlH6eHeRpm04SRE4Ka','student',5,'2026-08-22 14:55:05'),(11,'Γιώργος Αντωνίου','giorgos@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',7,'2026-08-08 15:40:59'),(12,'Ελένη Δημητρίου','eleni@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',6,'2026-08-09 15:40:59'),(13,'Κώστας Βασιλείου','kostas@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',4,'2026-08-10 15:40:59'),(14,'Αλεξάνδρα Νικολάου','alexandra@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',7,'2026-08-11 15:40:59'),(15,'Πέτρος Ιωάννου','petros@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',3,'2026-08-12 15:40:59'),(16,'Σοφία Γεωργίου','sofia@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',6,'2026-08-13 15:40:59'),(17,'Δημήτρης Χατζής','dimitris@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',2,'2026-08-14 15:40:59'),(18,'Άννα Παππά','anna@unibite.local','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','student',3,'2026-08-15 15:40:59');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -223,4 +223,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-08-22 15:25:49
+-- Dump completed on 2026-08-22 15:41:34

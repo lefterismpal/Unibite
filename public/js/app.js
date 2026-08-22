@@ -136,6 +136,35 @@ if (loginForm || registerForm) {
 }
 
 if (loginForm) {
+  const demos = [
+    ["Admin", "admin@unibite.local"],
+    ["Νίκος (μάγειρας)", "cook@unibite.local"],
+    ["Μαρία", "student@unibite.local"],
+    ["Γιώργος", "giorgos@unibite.local"],
+    ["Ελένη", "eleni@unibite.local"],
+    ["Κώστας", "kostas@unibite.local"],
+    ["Αλεξάνδρα", "alexandra@unibite.local"],
+    ["Πέτρος", "petros@unibite.local"],
+    ["Σοφία", "sofia@unibite.local"],
+    ["Δημήτρης", "dimitris@unibite.local"],
+    ["Άννα", "anna@unibite.local"],
+  ];
+  const demoBox = document.getElementById("demo-accounts");
+  if (demoBox) {
+    demos.forEach(([label, email]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-secondary demo-chip";
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        loginForm.querySelector('[name="email"]').value = email;
+        loginForm.querySelector('[name="password"]').value = "password";
+        loginForm.querySelector('[name="email"]').focus();
+      });
+      demoBox.appendChild(btn);
+    });
+  }
+
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     showError("");
