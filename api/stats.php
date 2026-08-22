@@ -37,6 +37,59 @@ $meals = $pdo->query(
      LIMIT 10'
 )->fetchAll();
 
+$statusRows = $pdo->query(
+    'SELECT status, COUNT(*) AS c FROM requests GROUP BY status'
+)->fetchAll();
+$statusMap = [];
+foreach ($statusRows as $row) {
+    $statusMap[(string) $row['status']] = (int) $row['c'];
+}
+$statusOrder = ['pending', 'approved', 'picked_up', 'rejected', 'no_show'];
+$statusCounts = [];
+foreach ($statusOrder as $status) {
+    $statusCounts[] = [
+        'status' => $status,
+        'count' => $statusMap[$status] ?? 0,
+    ];
+}
+
+$starRows = $pdo->query(
+    'SELECT stars, COUNT(*) AS c FROM ratings GROUP BY stars'
+)->fetchAll();
+$starMap = [];
+foreach ($starRows as $row) {
+    $starMap[(int) $row['stars']] = (int) $row['c'];
+}
+$ratingsByStars = [];
+for ($s = 1; $s <= 5; $s++) {
+    $ratingsByStars[] = [
+        'stars' => $s,
+        'count' => $starMap[$s] ?? 0,
+    ];
+}
+
+$dailyRows = $pdo->query(
+    'SELECT DATE(picked_up_at) AS d, COUNT(*) AS c
+     FROM requests
+     WHERE status = \'picked_up\'
+       AND picked_up_at IS NOT NULL
+       AND picked_up_at >= DATE_SUB(CURDATE(), INTERVAL 29 DAY)
+     GROUP BY DATE(picked_up_at)'
+)->fetchAll();
+$dailyMap = [];
+foreach ($dailyRows as $row) {
+    $dailyMap[(string) $row['d']] = (int) $row['c'];
+}
+$pickedByDay = [];
+$today = new DateTimeImmutable('today');
+for ($i = 29; $i >= 0; $i--) {
+    $day = $today->modify('-' . $i . ' days')->format('Y-m-d');
+    $pickedByDay[] = [
+        'date' => $day,
+        'count' => $dailyMap[$day] ?? 0,
+    ];
+}
+
 json_response([
     'picked_last_month' => (int) $picked,
     'top_donors' => array_map(static function (array $row): array {
@@ -54,4 +107,7 @@ json_response([
             'ratings_count' => (int) $row['ratings_count'],
         ];
     }, $meals),
+    'picked_by_day' => $pickedByDay,
+    'status_counts' => $statusCounts,
+    'ratings_by_stars' => $ratingsByStars,
 ]);

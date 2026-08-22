@@ -159,6 +159,51 @@ button:disabled {
   margin: 0;
 }
 
+.admin-page {
+  max-width: 72rem;
+}
+
+.kpi-card h2 {
+  margin-top: 0;
+}
+
+.charts-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.chart-card {
+  margin-bottom: 0;
+}
+
+.chart-card h2 {
+  margin-top: 0;
+}
+
+.chart-wide {
+  grid-column: 1 / -1;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 16rem;
+}
+
+.chart-wrap-tall {
+  height: 18rem;
+}
+
+.chart-card ol {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 800px) {
+  .charts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;

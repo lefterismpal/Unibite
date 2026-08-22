@@ -605,6 +605,33 @@ async function initMyRequests() {
   }, 1000);
 }
 
+function chartPalette() {
+  return {
+    teal: "#0f766e",
+    tealFill: "rgba(15, 118, 110, 0.18)",
+    gold: "#f59e0b",
+    red: "#b91c1c",
+    blue: "#2563eb",
+    purple: "#7c3aed",
+    muted: "#a8a29e",
+    ink: "#1c1917",
+  };
+}
+
+function clipLabel(text, max) {
+  const s = String(text || "");
+  return s.length > max ? `${s.slice(0, max - 1)}…` : s;
+}
+
+function renderAdminChart(canvas, config) {
+  if (!canvas || typeof Chart === "undefined") {
+    return null;
+  }
+  Chart.defaults.font.family = '"Segoe UI", system-ui, sans-serif';
+  Chart.defaults.color = "#57534e";
+  return new Chart(canvas, config);
+}
+
 async function initAdmin() {
   const data = await API.stats();
   document.querySelector("[data-stat-picked]").textContent = String(
@@ -639,4 +666,143 @@ async function initAdmin() {
     });
     meals.appendChild(ol);
   }
+
+  const colors = chartPalette();
+  const daily = data.picked_by_day || [];
+  renderAdminChart(document.getElementById("chart-daily"), {
+    type: "line",
+    data: {
+      labels: daily.map((row) => {
+        const d = new Date(`${row.date}T00:00:00`);
+        return d.toLocaleDateString("el-GR", { day: "numeric", month: "short" });
+      }),
+      datasets: [
+        {
+          label: "Παραλαβές",
+          data: daily.map((row) => row.count),
+          borderColor: colors.teal,
+          backgroundColor: colors.tealFill,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 2,
+          pointHoverRadius: 5,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { precision: 0 } },
+      },
+    },
+  });
+
+  const statuses = (data.status_counts || []).filter((row) => row.count > 0);
+  const statusColors = {
+    pending: colors.gold,
+    approved: colors.blue,
+    picked_up: colors.teal,
+    rejected: colors.muted,
+    no_show: colors.red,
+  };
+  renderAdminChart(document.getElementById("chart-status"), {
+    type: "doughnut",
+    data: {
+      labels: statuses.map((row) => statusLabel(row.status)),
+      datasets: [
+        {
+          data: statuses.map((row) => row.count),
+          backgroundColor: statuses.map((row) => statusColors[row.status] || colors.purple),
+          borderWidth: 0,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom" } },
+    },
+  });
+
+  const stars = data.ratings_by_stars || [];
+  renderAdminChart(document.getElementById("chart-stars"), {
+    type: "bar",
+    data: {
+      labels: stars.map((row) => "★".repeat(row.stars)),
+      datasets: [
+        {
+          label: "Αξιολογήσεις",
+          data: stars.map((row) => row.count),
+          backgroundColor: [
+            colors.red,
+            colors.gold,
+            colors.muted,
+            colors.teal,
+            colors.teal,
+          ],
+          borderRadius: 6,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { precision: 0 } },
+      },
+    },
+  });
+
+  const donors = data.top_donors || [];
+  renderAdminChart(document.getElementById("chart-donors"), {
+    type: "bar",
+    data: {
+      labels: donors.map((d) => clipLabel(d.name, 18)),
+      datasets: [
+        {
+          label: "Μερίδες",
+          data: donors.map((d) => d.portions),
+          backgroundColor: colors.teal,
+          borderRadius: 6,
+        },
+      ],
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { precision: 0 } },
+      },
+    },
+  });
+
+  const topMeals = data.top_meals || [];
+  renderAdminChart(document.getElementById("chart-meals"), {
+    type: "bar",
+    data: {
+      labels: topMeals.map((m) => clipLabel(m.title, 18)),
+      datasets: [
+        {
+          label: "Μέσος όρος",
+          data: topMeals.map((m) => m.avg_stars),
+          backgroundColor: colors.gold,
+          borderRadius: 6,
+        },
+      ],
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, max: 5, ticks: { stepSize: 1 } },
+      },
+    },
+  });
 }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UniBite — Admin</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body data-page="admin">
   <header class="site-header">
@@ -16,25 +16,52 @@
     <p class="credits">Πόντοι: <span data-credits>—</span></p>
     <button type="button" data-logout>Αποσύνδεση</button>
   </header>
-  <main class="layout-wide">
+  <main class="layout-wide admin-page">
     <h1>Στατιστικά</h1>
     <p class="error" data-error hidden></p>
-    <section class="card">
+    <section class="card kpi-card">
       <h2>Μερίδες που παραλήφθηκαν (τελευταίος μήνας)</h2>
       <p class="stat-number" data-stat-picked>—</p>
     </section>
-    <section class="card">
-      <h2>Top Donor</h2>
-      <div id="leaderboard"></div>
-    </section>
-    <section class="card">
-      <h2>Top γεύματα</h2>
-      <div id="top-meals"></div>
-    </section>
+    <div class="charts-grid">
+      <section class="card chart-card chart-wide">
+        <h2>Παραλαβές ανά ημέρα (30 ημέρες)</h2>
+        <div class="chart-wrap chart-wrap-tall">
+          <canvas id="chart-daily" aria-label="Παραλαβές ανά ημέρα"></canvas>
+        </div>
+      </section>
+      <section class="card chart-card">
+        <h2>Κατάσταση αιτημάτων</h2>
+        <div class="chart-wrap">
+          <canvas id="chart-status" aria-label="Κατανομή καταστάσεων αιτημάτων"></canvas>
+        </div>
+      </section>
+      <section class="card chart-card">
+        <h2>Βαθμολογίες (1–5)</h2>
+        <div class="chart-wrap">
+          <canvas id="chart-stars" aria-label="Κατανομή βαθμολογιών"></canvas>
+        </div>
+      </section>
+      <section class="card chart-card">
+        <h2>Top Donor</h2>
+        <div class="chart-wrap">
+          <canvas id="chart-donors" aria-label="Μερίδες ανά μάγειρα"></canvas>
+        </div>
+        <div id="leaderboard"></div>
+      </section>
+      <section class="card chart-card">
+        <h2>Top γεύματα</h2>
+        <div class="chart-wrap">
+          <canvas id="chart-meals" aria-label="Μέση βαθμολογία γευμάτων"></canvas>
+        </div>
+        <div id="top-meals"></div>
+      </section>
+    </div>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/allergens.js?v=3"></script>
   <script src="js/api.js?v=3"></script>
   <script src="js/app.js?v=3"></script>
-  <script src="js/pages.js?v=6"></script>
+  <script src="js/pages.js?v=7"></script>
 </body>
 </html>
