@@ -59,6 +59,8 @@ PHP + MySQL εφαρμογή προσφοράς/ζήτησης μερίδων φ
 - `api/` — PHP endpoints JSON
 - `sql/schema.sql` + `sql/seed.sql` + `sql/unibite-dump.sql`
 - `docs/er-diagram.md` — ER για mermaid.live / dbdiagram.io
+- `docs/documentation/schema-explanation.md` — αναλυτική επεξήγηση του σχήματος της βάσης
+- `docs/UniBite_Senaria_Epideixis.docx` — σενάρια επίδειξης με screenshot ανά σενάριο
 - `docs/anafora.txt` — οδηγός αναφοράς / screenshots
 - `tests/` — σενάρια CLI (Apache + MySQL ανοιχτά)
 

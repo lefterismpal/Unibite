@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <title>UniBite — ER Diagram</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 32px 40px;
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      background: #f4f1ea;
+      color: #1f2933;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; color: #1b4332; }
+    .sub { margin: 0 0 22px; color: #52606d; font-size: 14px; }
+    .canvas {
+      position: relative;
+      width: 1180px;
+      height: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #d9d3c7;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(27, 67, 50, .08);
+    }
+    svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .ent {
+      position: absolute;
+      width: 250px;
+      background: #fff;
+      border: 2px solid #2d6a4f;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .ent h2 {
+      margin: 0;
+      padding: 8px 10px;
+      background: #2d6a4f;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: .04em;
+    }
+    .ent table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .ent td { padding: 3px 8px; border-top: 1px solid #e8e4db; }
+    .ent td.k { width: 28px; color: #b45309; font-weight: 700; font-size: 11px; }
+    .ent td.n { color: #334155; }
+    .ent td.t { color: #64748b; text-align: right; font-family: Consolas, monospace; font-size: 11px; }
+    .legend {
+      width: 1180px;
+      margin: 16px auto 0;
+      font-size: 13px;
+      color: #334155;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+    .legend strong { color: #1b4332; }
+  </style>
+</head>
+<body>
+  <h1>UniBite — Entity-Relationship Diagram</h1>
+  <p class="sub">Σχεσιακή βάση MySQL/MariaDB · πληθικότητες 1:N και 1:0..1 · το status αγγελίας υπολογίζεται, δεν αποθηκεύεται</p>
+  <div class="canvas">
+    <svg class="lines" viewBox="0 0 1180 720" aria-hidden="true">
+      <defs>
+        <marker id="crow" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto">
+          <path d="M0,5 L11,1 L11,9 Z" fill="#1b4332"/>
+        </marker>
+      </defs>
+      <!-- users -> listings -->
+      <path d="M280 90 H340 V90" stroke="#1b4332" stroke-width="2" fill="none"/>
+      <text x="300" y="82" font-size="12" fill="#1b4332">1</text>
+      <path d="M340 90 H390" stroke="#1b4332" stroke-width="2" fill="none" marker-end="url(#crow)"/>
+      <text x="355" y="82" font-size="12" fill="#1b4332">N</text>
+      <!-- users -> requests -->
+      <path d="M125 255 V430 H390" stroke="#1b4332" stroke-width="2" fill="none" marker-end="url(#crow)"/>
+      <text x="132" y="300" font-size="12" fill="#1b4332">1</text>
+      <text x="300" y="422" font-size="12" fill="#1b4332">N</text>
+      <!-- users -> ledger -->
+      <path d="M125 255 V610 H80 V640" stroke="#1b4332" stroke-width="2" fill="none" marker-end="url(#crow)"/>
+      <text x="132" y="500" font-size="12" fill="#1b4332">1</text>
+      <text x="90" y="632" font-size="12" fill="#1b4332">N</text>
+      <!-- listings -> allergens -->
+      <path d="M640 90 H700" stroke="#1b4332" stroke-width="2" fill="none" marker-end="url(#crow)"/>
+      <text x="650" y="82" font-size="12" fill="#1b4332">1</text>
+      <text x="680" y="82" font-size="12" fill="#1b4332">N</text>
+      <!-- listings -> requests -->
+      <path d="M515 255 V430" stroke="#1b4332" stroke-width="2" fill="none" marker-end="url(#crow)"/>
+      <text x="522" y="340" font-size="12" fill="#1b4332">1</text>
+      <text x="522" y="422" font-size="12" fill="#1b4332">N</text>
+      <!-- requests -> ratings -->
+      <path d="M640 490 H700 V430" stroke="#1b4332" stroke-width="2" fill="none" marker-end="url(#crow)"/>
+      <text x="650" y="482" font-size="12" fill="#1b4332">1</text>
+      <text x="708" y="422" font-size="12" fill="#1b4332">0..1</text>
+      <!-- requests -> ledger -->
+      <path d="M515 600 V640 H330" stroke="#1b4332" stroke-width="2" fill="none" marker-end="url(#crow)"/>
+      <text x="522" y="628" font-size="12" fill="#1b4332">1</text>
+      <text x="340" y="632" font-size="12" fill="#1b4332">N</text>
+    </svg>
+
+    <div class="ent" style="left:30px;top:30px;">
+      <h2>USERS</h2>
+      <table>
+        <tr><td class="k">PK</td><td class="n">id</td><td class="t">INT</td></tr>
+        <tr><td class="k"></td><td class="n">name</td><td class="t">VARCHAR(120)</td></tr>
+        <tr><td class="k">UK</td><td class="n">email</td><td class="t">VARCHAR(190)</td></tr>
+        <tr><td class="k"></td><td class="n">password_hash</td><td class="t">VARCHAR(255)</td></tr>
+        <tr><td class="k"></td><td class="n">role</td><td class="t">ENUM student/admin</td></tr>
+        <tr><td class="k"></td><td class="n">credits</td><td class="t">INT ≥ 0</td></tr>
+        <tr><td class="k"></td><td class="n">created_at</td><td class="t">DATETIME</td></tr>
+      </table>
+    </div>
+
+    <div class="ent" style="left:390px;top:30px;">
+      <h2>LISTINGS</h2>
+      <table>
+        <tr><td class="k">PK</td><td class="n">id</td><td class="t">INT</td></tr>
+        <tr><td class="k">FK</td><td class="n">cook_id → users</td><td class="t">INT</td></tr>
+        <tr><td class="k"></td><td class="n">title / notes / photo_path</td><td class="t"></td></tr>
+        <tr><td class="k"></td><td class="n">portions_total</td><td class="t">INT &gt; 0</td></tr>
+        <tr><td class="k"></td><td class="n">portions_available</td><td class="t">INT</td></tr>
+        <tr><td class="k"></td><td class="n">pickup_text, lat, lng</td><td class="t"></td></tr>
+        <tr><td class="k"></td><td class="n">pickup_time</td><td class="t">DATETIME</td></tr>
+        <tr><td class="k"></td><td class="n">created_at / deleted_at</td><td class="t">DATETIME</td></tr>
+      </table>
+    </div>
+
+    <div class="ent" style="left:750px;top:30px;">
+      <h2>LISTING_ALLERGENS</h2>
+      <table>
+        <tr><td class="k">PK FK</td><td class="n">listing_id → listings</td><td class="t">INT</td></tr>
+        <tr><td class="k">PK</td><td class="n">allergen_code</td><td class="t">VARCHAR(32)</td></tr>
+      </table>
+    </div>
+
+    <div class="ent" style="left:390px;top:430px;">
+      <h2>REQUESTS</h2>
+      <table>
+        <tr><td class="k">PK</td><td class="n">id</td><td class="t">INT</td></tr>
+        <tr><td class="k">FK</td><td class="n">listing_id → listings</td><td class="t">INT</td></tr>
+        <tr><td class="k">FK</td><td class="n">consumer_id → users</td><td class="t">INT</td></tr>
+        <tr><td class="k"></td><td class="n">status</td><td class="t">pending…no_show</td></tr>
+        <tr><td class="k"></td><td class="n">created_at / decided_at</td><td class="t">DATETIME</td></tr>
+        <tr><td class="k"></td><td class="n">picked_up_at</td><td class="t">DATETIME</td></tr>
+      </table>
+    </div>
+
+    <div class="ent" style="left:750px;top:430px;">
+      <h2>RATINGS</h2>
+      <table>
+        <tr><td class="k">PK</td><td class="n">id</td><td class="t">INT</td></tr>
+        <tr><td class="k">UK FK</td><td class="n">request_id → requests</td><td class="t">INT</td></tr>
+        <tr><td class="k"></td><td class="n">stars</td><td class="t">1–5</td></tr>
+        <tr><td class="k"></td><td class="n">created_at</td><td class="t">DATETIME</td></tr>
+      </table>
+    </div>
+
+    <div class="ent" style="left:80px;top:640px;width:250px;">
+      <h2>CREDIT_LEDGER</h2>
+      <table>
+        <tr><td class="k">PK</td><td class="n">id</td><td class="t">INT</td></tr>
+        <tr><td class="k">FK</td><td class="n">user_id → users</td><td class="t">INT</td></tr>
+        <tr><td class="k"></td><td class="n">delta / reason</td><td class="t">INT / VARCHAR</td></tr>
+        <tr><td class="k">FK</td><td class="n">request_id → requests</td><td class="t">INT NULL</td></tr>
+        <tr><td class="k"></td><td class="n">created_at</td><td class="t">DATETIME</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="legend">
+    <div><strong>USERS (1) — LISTINGS (N):</strong> μάγειρας δημοσιεύει αγγελίες.</div>
+    <div><strong>LISTINGS (1) — LISTING_ALLERGENS (N):</strong> 14 αλλεργιογόνα ΕΕ.</div>
+    <div><strong>LISTINGS (1) — REQUESTS (N):</strong> αιτήματα μερίδων.</div>
+    <div><strong>USERS (1) — REQUESTS (N):</strong> καταναλωτής υποβάλλει αιτήματα.</div>
+    <div><strong>REQUESTS (1) — RATINGS (0..1):</strong> μία βαθμολογία ανά παραλαβή.</div>
+    <div><strong>USERS/REQUESTS — CREDIT_LEDGER (N):</strong> λογιστικό ιστορικό πόντων.</div>
+  </div>
+</body>
+</html>
